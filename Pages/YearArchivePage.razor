@@ -1,0 +1,42 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+    <title>@Page.Year@(Page.PageNumber > 1 ? $" (page {Page.PageNumber})" : "") — @Data.Site.Title</title>
+</SectionContent>
+
+<p class="crumb"><a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">← All posts</a></p>
+<h1>@Page.Year</h1>
+<p class="meta">@Page.Archive.Count @(Page.Archive.Count == 1 ? "post" : "posts")</p>
+
+@foreach (var month in Page.Months)
+{
+    <section class="archive-month">
+        <h2><a href="@(Links.MonthArchive(month.Year, month.Month))">@month.Title</a></h2>
+        @foreach (var post in month.Posts)
+        {
+            <PostCard Post="post" />
+        }
+    </section>
+}
+@if (Page.TotalPages > 1)
+{
+    <nav class="pager" aria-label="Pagination">
+        @if (Page.PreviousPage is { } previous)
+        {
+            <a rel="prev" href="@(Links.YearArchive(Page.Year, previous))">Newer posts</a>
+        }
+        <span>Page @Page.PageNumber of @Page.TotalPages</span>
+        @if (Page.NextPage is { } next)
+        {
+            <a rel="next" href="@(Links.YearArchive(Page.Year, next))">Older posts</a>
+        }
+    </nav>
+}
+
+@code {
+    [Parameter]
+    [EditorRequired]
+    public YearArchivePageModel Page { get; set; } = default!;
+}

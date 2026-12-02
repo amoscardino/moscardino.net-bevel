@@ -1,0 +1,12 @@
+@inject ISiteLinks Links
+
+<article class="post-card">
+    <h2><a href="@Links.To(Post)">@Post.Title</a></h2>
+    <p>@Post.Description</p>
+</article>
+
+@code {
+    [Parameter]
+    [EditorRequired]
+    public BlogPost Post { get; set; } = default!;
+}
