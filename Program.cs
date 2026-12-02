@@ -1,3 +1,4 @@
+using Bevel.Markdown;
 using MoscardinoNetBevel;
 using MoscardinoNetBevel.Pages;
 
@@ -9,6 +10,9 @@ builder.AddBevel(options =>
     options.OutputPath = "dist";
     options.CleanOutputDirectory = true;
 });
+
+// Markdown rendering (Markdig with advanced extensions) for the <MarkdownContent> component.
+builder.Services.AddBevelMarkdown();
 
 var app = builder.Build();
 

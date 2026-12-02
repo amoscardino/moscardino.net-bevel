@@ -17,7 +17,7 @@
             <a href="@(Links.YearArchive(Post.Year))">@Post.Year</a>
         </time>
     </p>
-    <Markdown Content="@Post.RawMarkdown" AssetBase="@AssetBase" />
+    <MarkdownContent Content="@Post.RawMarkdown" AssetBase="@AssetBase" />
 </article>
 
 @code {
