@@ -1,0 +1,12 @@
+@inject ISiteData Data
+
+@* Marks the newest post. Posts are ordered newest first, so that is the first one in the dataset. *@
+@if (Data.Posts.Count > 0 && Data.Posts[0].Slug == Post.Slug)
+{
+    <span title="Latest post">🆕</span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public BlogPost Post { get; set; } = default!;
+}

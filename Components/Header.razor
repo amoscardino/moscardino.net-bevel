@@ -1,0 +1,14 @@
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<header class="header">
+    <div class="container">
+        <a class="header__title" href="@(Links.To<HomePage>(new{ PageNumber = 1 }))">
+            @Data.Site.Title
+        </a>
+
+        @* <a href="/search" class="header__search-link" aria-label="Search" title="Search">
+            🔍
+        </a> *@
+    </div>
+</header>

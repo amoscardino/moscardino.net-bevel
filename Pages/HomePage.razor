@@ -6,30 +6,22 @@
     <title>@Data.Site.Title</title>
 </SectionContent>
 
-<h1>@Data.Site.Title</h1>
-<p class="lead">@Data.Site.Description</p>
+<div class="container">
+    <h1 class="u-sr-only">
+        Posts
+    </h1>
 
-@foreach (var post in Page.Items)
-{
-    <PostCard Post="post" />
-}
-@if (Page.TotalPages > 1)
-{
-    <nav class="pager" aria-label="Pagination">
-        @if (Page.PreviousPage is { } previous)
-        {
-            <a rel="prev" href="@(Links.To<HomePage>(new { PageNumber = previous }))">Newer posts</a>
-        }
-        <span>Page @Page.PageNumber of @Page.TotalPages</span>
-        @if (Page.NextPage is { } next)
-        {
-            <a rel="next" href="@(Links.To<HomePage>(new { PageNumber = next }))">Older posts</a>
-        }
-    </nav>
-}
+    @foreach (var post in Page.Items)
+    {
+        <PostCard Post="post" />
+    }
+    
+    <Pager PageNumber="Page.PageNumber"
+           TotalPages="Page.TotalPages"
+           PageUrl="@(n => Links.To<HomePage>(new { PageNumber = n }))" />
+</div>
 
 @code {
-    [Parameter]
-    [EditorRequired]
+    [Parameter, EditorRequired]
     public BevelPagedResult<BlogPost> Page { get; set; } = default!;
 }

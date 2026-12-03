@@ -3,9 +3,22 @@
 @inject ISiteLinks Links
 
 <SectionContent SectionName="head">
-  <title>Page not found — @Data.Site.Title</title>
+    <title>Page Not Found — @Data.Site.Title</title>
 </SectionContent>
 
-<h1>Page not found</h1>
-<p>Nothing was rendered at this address. Pages exist only for routes mapped in <code>Program.cs</code>.</p>
-<p><a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">Back to the blog</a></p>
+<div class="container">
+    <article class="post post--full">
+        <div class="post__inner">
+            <h1 class="post__title">
+                404
+            </h1>
+
+            <div class="post__body">
+                Uh oh. You ended up somewhere that doesn't exist.
+
+                Maybe try to find what you need using the search button above? Or just
+                <a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">go home</a>.
+            </div>
+        </div>
+    </article>
+</div>

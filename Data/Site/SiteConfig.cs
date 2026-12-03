@@ -1,4 +1,4 @@
-namespace MoscardinoNetBevel.Data;
+namespace MoscardinoNetBevel.Data.Site;
 
 [DataSource("Site", "./site.yaml")]
 public sealed record SiteConfig

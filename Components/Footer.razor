@@ -1,0 +1,24 @@
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<footer class="footer">
+    <div class="container">
+        <p>
+            @Data.Site.Description
+        </p>
+
+        <p>
+            <a href="@("mailto:andrew@moscardino.net")" class="footer__link">Email</a>
+            ·
+            <a href="@("https://hachyderm.io/@amoscardino")" rel="me" class="footer__link" target="_blank">Mastodon</a>
+            ···
+            <a href="@Links.Asset("/rss.xml")" class="footer__link">RSS</a>
+            ·
+            @* <a href="@(Links.To<TagsPage>())" class="footer__link">Tags</a> *@
+            ·
+            @* <a href="@(Links.To<StatsPage>())" class="footer__link">Status</a> *@
+        </p>
+
+        <p>@Data.Site.Copyright</p>
+    </div>
+</footer>

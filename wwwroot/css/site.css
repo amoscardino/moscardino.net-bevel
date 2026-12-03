@@ -218,7 +218,7 @@ small {
     font-size: 75%;
 }
 
-code,
+code:not([class*="language-"]),
 kbd,
 samp {
     font-family: var(--font-family-mono);
@@ -531,7 +531,7 @@ table {
 
         .post__inner--with-image .post__title,
         .post__inner--with-image .post__description {
-            text-shadow: 0 0 3px var(--color-main-darker), 0 0 4px var(--color-main-darker);
+            text-shadow: 0 0 3px var(--color-black), 0 0 4px var(--color-black);
 
             @media screen and (prefers-color-scheme: light) {
                 text-shadow: none;
@@ -731,6 +731,7 @@ table {
 
         &:before {
             content: "🏷";
+            margin-right: var(--size-gutter);
         }
 
         &:after {

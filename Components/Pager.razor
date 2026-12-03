@@ -1,0 +1,40 @@
+@if (TotalPages > 1)
+{
+    <nav class="pager">
+        @if (PageNumber > 1)
+        {
+            <a href="@PageUrl(PageNumber - 1)" class="pager__item pager__item--enabled">Prev</a>
+        }
+        else
+        {
+            <span class="pager__item pager__item--disabled">Prev</span>
+        }
+
+        <span class="pager__info">
+            Page @PageNumber of @TotalPages
+        </span>
+
+        @if (PageNumber < TotalPages)
+        {
+            <a href="@PageUrl(PageNumber + 1)" class="pager__item pager__item--enabled">Next</a>
+        }
+        else
+        {
+            <span class="pager__item pager__item--disabled">Next</span>
+        }
+    </nav>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public int PageNumber { get; set; }
+
+    [Parameter, EditorRequired]
+    public int TotalPages { get; set; }
+
+    /// <summary>
+    /// Builds the URL for a given page number.
+    /// </summary>
+    [Parameter, EditorRequired]
+    public Func<int, string> PageUrl { get; set; } = default!;
+}

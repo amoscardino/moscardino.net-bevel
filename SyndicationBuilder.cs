@@ -1,7 +1,8 @@
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using MoscardinoNetBevel.Data;
+using MoscardinoNetBevel.Data.Posts;
+using MoscardinoNetBevel.Data.Site;
 
 namespace MoscardinoNetBevel;
 
@@ -56,11 +57,11 @@ public static class SyndicationBuilder
     {
         using var ms = new MemoryStream();
         using (var writer = XmlWriter.Create(ms, new XmlWriterSettings
-               {
-                   Indent = true,
-                   OmitXmlDeclaration = false,
-                   Encoding = new UTF8Encoding(false)
-               }))
+        {
+            Indent = true,
+            OmitXmlDeclaration = false,
+            Encoding = new UTF8Encoding(false)
+        }))
         {
             doc.Save(writer);
         }

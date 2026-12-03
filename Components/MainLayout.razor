@@ -10,6 +10,7 @@
     <meta name="description" content="@Data.Site.Description" />
     <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/rss.xml")" />
     <link rel="stylesheet" href="@Links.Asset("/css/normalize.css")" />
+    <SectionOutlet SectionName="midstyles" />
     <link rel="stylesheet" href="@Links.Asset("/css/site.css")" />
   
     <meta property="fediverse:creator" content="@("amoscardino@hachyderm.io")" />
@@ -20,26 +21,23 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="theme-color" content="#2c3e50" />
-    <SectionOutlet SectionName="head" />
     <meta name="view-transition" content="same-origin" />
+    <SectionOutlet SectionName="head" />
 </head>
 
 <body data-instant-intensity="viewport">
-    <header class="masthead">
-        <a class="brand" href="@(Links.To<HomePage>(new { PageNumber = 1 }))">@Data.Site.Title</a>
-        <nav aria-label="Primary">
-            <a href="@Links.Asset("/rss.xml")">RSS</a>
-        </nav>
-    </header>
     <main>
+        <Header />
+
         @Body
     </main>
-    <footer>
-        <p>@Data.Site.Copyright</p>
-    </footer>
+    
+    <Footer />
 
     <script>if (!sessionStorage.getItem("_swa") && document.referrer.indexOf(location.protocol + "//" + location.host) !== 0) { fetch("https://counter.dev/track?" + new URLSearchParams({ referrer: document.referrer, screen: screen.width + "x" + screen.height, user: "andrew@moscardino.net", utcoffset: "-5" })) }; sessionStorage.setItem("_swa", "1");</script>
     <script src="@Links.Asset("/js/instantpage.js")" type="module"></script>
+
+    <SectionOutlet SectionName="postjs" />
 </body>
 
 </html>

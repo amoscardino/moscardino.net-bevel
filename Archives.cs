@@ -1,5 +1,5 @@
 using System.Globalization;
-using MoscardinoNetBevel.Data;
+using MoscardinoNetBevel.Data.Posts;
 using MoscardinoNetBevel.Pages;
 
 namespace MoscardinoNetBevel;

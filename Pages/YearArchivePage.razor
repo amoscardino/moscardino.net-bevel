@@ -6,37 +6,31 @@
     <title>@Page.Year@(Page.PageNumber > 1 ? $" (page {Page.PageNumber})" : "") — @Data.Site.Title</title>
 </SectionContent>
 
-<p class="crumb"><a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">← All posts</a></p>
-<h1>@Page.Year</h1>
-<p class="meta">@Page.Archive.Count @(Page.Archive.Count == 1 ? "post" : "posts")</p>
+<div class="container">
+    <h1 class="u-sr-only">
+        Posts
+    </h1>
 
-@foreach (var month in Page.Months)
-{
-    <section class="archive-month">
-        <h2><a href="@(Links.MonthArchive(month.Year, month.Month))">@month.Title</a></h2>
-        @foreach (var post in month.Posts)
-        {
-            <PostCard Post="post" />
-        }
-    </section>
-}
-@if (Page.TotalPages > 1)
-{
-    <nav class="pager" aria-label="Pagination">
-        @if (Page.PreviousPage is { } previous)
-        {
-            <a rel="prev" href="@(Links.YearArchive(Page.Year, previous))">Newer posts</a>
-        }
-        <span>Page @Page.PageNumber of @Page.TotalPages</span>
-        @if (Page.NextPage is { } next)
-        {
-            <a rel="next" href="@(Links.YearArchive(Page.Year, next))">Older posts</a>
-        }
-    </nav>
-}
+    <div class="post post--listitem post--archive-tag">
+        <div class="post__inner">
+            <p class="post__body">
+                🗓 Showing posts from all of @Page.Year.
+                View <a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">all posts</a>.
+            </p>
+        </div>
+    </div>
+
+    @foreach (var post in Page.Months.SelectMany(m => m.Posts))
+    {
+        <PostCard Post="post" />
+    }
+
+    <Pager PageNumber="Page.PageNumber"
+           TotalPages="Page.TotalPages"
+           PageUrl="@(n => Links.YearArchive(Page.Year, n))" />
+</div>
 
 @code {
-    [Parameter]
-    [EditorRequired]
+    [Parameter, EditorRequired]
     public YearArchivePageModel Page { get; set; } = default!;
 }

@@ -1,12 +1,29 @@
+@inject ISiteData Data
 @inject ISiteLinks Links
 
-<article class="post-card">
-    <h2><a href="@Links.To(Post)">@Post.Title</a></h2>
-    <p>@Post.Description</p>
-</article>
+<a href="@Links.To(Post)" class="post post--listitem">
+    <div class="post__date">
+        @Post.Date.ToString("yyyy-MM-dd")
+
+        <NewBadge Post="Post" />
+    </div>
+
+    <div class="post__inner @(Post.Image != null ? "post__inner--with-image" : "")"
+         style="--post-image: url('@Post.Image');">
+        <h2 class="post__title">
+            @Post.Title
+        </h2>
+
+        @if (!string.IsNullOrEmpty(Post.Description))
+        {
+            <p class="post__description">
+                @Post.Description
+            </p>
+        }
+    </div>
+</a>
 
 @code {
-    [Parameter]
-    [EditorRequired]
+    [Parameter, EditorRequired]
     public BlogPost Post { get; set; } = default!;
 }

@@ -1,4 +1,4 @@
-namespace MoscardinoNetBevel.Data;
+namespace MoscardinoNetBevel.Data.Posts;
 
 // Each Markdown file under Data/Posts is one post. The slug is the snake_cased title (see TitleSlug); the front matter
 // supplies the other fields.
@@ -11,6 +11,7 @@ public sealed record BlogPost
     public string Title { get; init; } = string.Empty;
     public DateOnly Date { get; init; }
     public string? Description { get; init; }
+    public string? Image { get; init; }
     public string[]? Tags { get; init; }
     public string RawMarkdown { get; init; } = string.Empty;
 
@@ -18,11 +19,11 @@ public sealed record BlogPost
     // for live routing, leaving one {Date} segment that never matches "2026/07".
     public string Year => Date.ToString("yyyy", System.Globalization.CultureInfo.InvariantCulture);
     public string Month => Date.ToString("MM", System.Globalization.CultureInfo.InvariantCulture);
+
+    public bool HasCodeBlocks => RawMarkdown.Contains("```");
 }
 
-// "Hello, World: C# Edition" -> "hello_world_c_sharp_edition". BevelSlug handles accents and symbols; we swap its
-// dashes for underscores.
 public sealed class TitleSlug : IProcessor<string, string>
 {
-    public string Process(string title) => BevelSlug.Slugify(title).Replace('-', '_');
+    public string Process(string title) => BevelSlug.Slugify(title);
 }
