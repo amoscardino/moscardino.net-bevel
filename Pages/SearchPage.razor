@@ -1,0 +1,45 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+    <title>Search — @Data.Site.Title</title>
+</SectionContent>
+
+@* Hidden until search.js loads, so visitors without JS don't get an input that does nothing. *@
+<div id="Search" class="container u-hidden" role="search" data-index="@Links.Asset("/search.json")">
+    <input type="search"
+           class="search__input"
+           id="SearchInput"
+           placeholder="Type to search..."
+           aria-label="Search posts"
+           spellcheck="false"
+           autocapitalize="off"
+           autocomplete="off"
+           autocorrect="off"
+           autofocus />
+</div>
+
+<div id="SearchResults" class="container container--postlist" aria-live="polite" hidden></div>
+
+<div id="SearchNoResults" class="container container--postlist" hidden>
+    <div class="post post--listitem">
+        <div class="post__inner">
+            <p class="post__body">No posts found.</p>
+        </div>
+    </div>
+</div>
+
+<template id="SearchResult">
+    <a class="post post--listitem">
+        <div class="post__date"></div>
+        <div class="post__inner">
+            <h2 class="post__title"></h2>
+            <p class="post__description"></p>
+        </div>
+    </a>
+</template>
+
+<SectionContent SectionName="postjs">
+    <script src="@Links.Asset("/js/search.js")" type="module"></script>
+</SectionContent>

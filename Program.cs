@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Bevel.Markdown;
 using MoscardinoNetBevel;
 using MoscardinoNetBevel.Pages;
@@ -20,10 +21,10 @@ app.UseStaticFiles();
 
 // Unknown URLs render the Bevel /404.html page and keep the 404 status.
 app.UseStatusCodePagesWithReExecute("/404.html");
+app.MapStatic<NotFoundPage>("/404.html");
 
 // Home is a paged collection: page 1 is served at "/", the rest at /page/{PageNumber}.
 app.MapStaticPaged<HomePage>("/page/{PageNumber}", (ISiteData data) => data.Posts, mapFirstPageAtRoot: true);
-app.MapStatic<NotFoundPage>("/404.html");
 
 // One page per post. The item type comes from the delegate's return type and flows into the page's typed [Parameter];
 // route tokens bind to item properties.
@@ -36,10 +37,17 @@ app.MapStatic<YearArchivePage>("/{Year}/page/{PageNumber}", (ISiteData data) => 
 app.MapStatic<MonthArchivePage>("/{Year}/{Month}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveFirstPage>());
 app.MapStatic<MonthArchivePage>("/{Year}/{Month}/page/{PageNumber}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveLaterPage>());
 
+app.MapStatic<SearchPage>("/search");
+
 // Non-HTML static endpoints.
 app.MapStatic(
     "/rss.xml",
     (ISiteData data, ISiteLinks links) => BevelResults.Xml(SyndicationBuilder.BuildRss(data.Site, data.Posts, links))
+);
+
+app.MapStatic(
+    "/search.json",
+    (ISiteData data, ISiteLinks links) => BevelResults.Json(SearchIndexBuilder.Build(data.Posts, links), JsonSerializerOptions.Web)
 );
 
 app.MapStatic(

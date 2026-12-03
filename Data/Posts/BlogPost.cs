@@ -1,6 +1,6 @@
 namespace MoscardinoNetBevel.Data.Posts;
 
-// Each Markdown file under Data/Posts is one post. The slug is the snake_cased title (see TitleSlug); the front matter
+// Each Markdown file under Data/Posts is one post. The slug is the kebab-cased title (see TitleSlug); the front matter
 // supplies the other fields.
 [DataSource("Posts", "./**/*.md", OrderBy = "Date desc, Title")]
 public sealed record BlogPost
@@ -19,6 +19,14 @@ public sealed record BlogPost
     // for live routing, leaving one {Date} segment that never matches "2026/07".
     public string Year => Date.ToString("yyyy", System.Globalization.CultureInfo.InvariantCulture);
     public string Month => Date.ToString("MM", System.Globalization.CultureInfo.InvariantCulture);
+
+    // Some posts' front matter gives the image as "images/foo.jpg" rather than "/images/foo.jpg". A relative URL breaks
+    // on post pages (it resolves under /{Year}/{Month}/), so make it root-relative. Absolute URLs pass through.
+    public string? ImageUrl => string.IsNullOrWhiteSpace(Image)
+        ? null
+        : Image.StartsWith('/') || Uri.IsWellFormedUriString(Image, UriKind.Absolute)
+            ? Image
+            : "/" + Image;
 
     public bool HasCodeBlocks => RawMarkdown.Contains("```");
 }
