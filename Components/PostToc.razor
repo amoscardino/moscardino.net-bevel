@@ -1,0 +1,42 @@
+@* Table of contents for a post: h2s with their h3s nested under them, in the same markup the old Hexo site
+   (hexo-toc, maxdepth 3) produced, so the .post__toc styles carry over unchanged. *@
+<div class="post__toc">
+    <ul>
+        @foreach (var (heading, children) in Sections())
+        {
+            <li>
+                <a href="#@heading.Id">@heading.Text</a>
+                @if (children.Count > 0)
+                {
+                    <ul>
+                        @foreach (var child in children)
+                        {
+                            <li><a href="#@child.Id">@child.Text</a></li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<MarkdownHeading> Headings { get; set; } = [];
+
+    private List<(MarkdownHeading Heading, List<MarkdownHeading> Children)> Sections()
+    {
+        var sections = new List<(MarkdownHeading Heading, List<MarkdownHeading> Children)>();
+
+        foreach (var heading in Headings.Where(h => h.Level is 2 or 3))
+        {
+            // An h3 nests under the h2 before it; one with no h2 before it stands at the top level.
+            if (heading.Level == 3 && sections.Count > 0)
+                sections[^1].Children.Add(heading);
+            else
+                sections.Add((heading, []));
+        }
+
+        return sections;
+    }
+}

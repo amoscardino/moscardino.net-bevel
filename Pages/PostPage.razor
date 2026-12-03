@@ -1,6 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
+@inject IBevelMarkdown Markdown
 
 <SectionContent SectionName="head">
     <title>@Post.Title — @Data.Site.Title</title>
@@ -44,7 +45,18 @@
             }
 
             <div class="post__body">
-                <MarkdownContent Content="@Post.RawMarkdown" />
+                @if (tocSplit is var (beforeToc, afterToc))
+                {
+                    <div class="prose">
+                        @beforeToc
+                        <PostToc Headings="rendered.Headings" />
+                        @afterToc
+                    </div>
+                }
+                else
+                {
+                    <MarkdownContent Rendered="rendered" />
+                }
             </div>
         </div>
     </article>
@@ -83,6 +95,23 @@
 </aside>
 
 @code {
+    private const string TocMarker = "<!-- toc -->";
+
     [Parameter, EditorRequired]
     public BlogPost Post { get; set; } = default!;
+
+    private RenderedMarkdown rendered = default!;
+
+    // The rendered HTML before and after the first <!-- toc -->, or null when the post has no TOC.
+    private (MarkupString Before, MarkupString After)? tocSplit;
+
+    protected override void OnParametersSet()
+    {
+        rendered = Markdown.Render(Post.RawMarkdown);
+
+        var tocIndex = rendered.Html.IndexOf(TocMarker, StringComparison.Ordinal);
+        tocSplit = tocIndex < 0
+            ? null
+            : ((MarkupString)rendered.Html[..tocIndex], (MarkupString)rendered.Html[(tocIndex + TocMarker.Length)..]);
+    }
 }
