@@ -1,0 +1,40 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+    <title>Tags — @Data.Site.Title</title>
+</SectionContent>
+
+<div class="container">
+    <h1 class="u-sr-only">
+        All Tags
+    </h1>
+
+    <div class="post post--listitem post--archive-tag">
+        <div class="post__inner">
+            <p class="post__body">
+                🏷 Viewing all tags. Click on a tag to view posts.
+            </p>
+        </div>
+    </div>
+
+    <ul class="tag-list">
+        @foreach(var tag in Tags)
+        {
+            <li class="tag-list__item">
+                <a href="@(Links.To(tag))">
+                    @tag.Text (@tag.Count)
+                </a>
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    private List<BlogPostGroups.Tag> Tags
+        => Data.Posts.Tags
+            .OrderByDescending(tag => tag.Count)
+            .ThenBy(tag => tag.Text)
+            .ToList();
+}

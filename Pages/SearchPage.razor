@@ -6,6 +6,10 @@
     <title>Search — @Data.Site.Title</title>
 </SectionContent>
 
+<SectionContent SectionName="postjs">
+    <script src="@Links.Asset("/js/search.js")" type="module"></script>
+</SectionContent>
+
 @* Hidden until search.js loads, so visitors without JS don't get an input that does nothing. *@
 <div id="Search" class="container u-hidden" role="search" data-index="@Links.Asset("/search.json")">
     <input type="search"
@@ -39,7 +43,3 @@
         </div>
     </a>
 </template>
-
-<SectionContent SectionName="postjs">
-    <script src="@Links.Asset("/js/search.js")" type="module"></script>
-</SectionContent>

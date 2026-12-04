@@ -64,19 +64,21 @@
 <aside class="container">
     <span class="u-sr-only">Date & Tags</span>
 
-    @* <ul class="tag-list">
+    <ul class="tag-list">
         @if (Post.Tags != null)
         {
             foreach (var tag in Post.Tags)
             {
+                var tagObject = Data.Posts.Tags.First(t => t.Text == tag);
+
                 <li class="tag-list__item">
-                    <a href="@Links.Tag(tag)">
+                    <a href="@(Links.To<TagPage>(tagObject))">
                         @tag
                     </a>
                 </li>
             }
         }
-    </ul> *@
+    </ul>
 
     <ul class="tag-list">
         <li class="tag-list__item tag-list__item--date-month">

@@ -1,0 +1,31 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+    <title>Tag — @Tag.Text — @Data.Site.Title</title>
+</SectionContent>
+
+<div class="container">
+    <h1 class="u-sr-only">
+        Posts
+    </h1>
+
+    <div class="post post--listitem post--archive-tag">
+        <div class="post__inner">
+            <p class="post__body">
+                🏷 Showing posts tagged with @Tag.Text. <a href="@(Links.To<TagsPage>())">View all tags.</a>
+            </p>
+        </div>
+    </div>
+
+    @foreach (var post in Tag.Items)
+    {
+        <PostCard Post="post" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public BlogPostGroups.Tag Tag { get; set; } = default!;
+}

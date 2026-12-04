@@ -37,6 +37,9 @@ app.MapStatic<YearArchivePage>("/{Year}/page/{PageNumber}", (ISiteData data) => 
 app.MapStatic<MonthArchivePage>("/{Year}/{Month}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveFirstPage>());
 app.MapStatic<MonthArchivePage>("/{Year}/{Month}/page/{PageNumber}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveLaterPage>());
 
+app.MapStatic<TagsPage>("/tags");
+app.MapStatic<TagPage>("/tags/{Slug}", (ISiteData data) => data.Posts.Tags);
+
 app.MapStatic<SearchPage>("/search");
 app.MapStatic<StyleTestPage>("/style-test");
 app.MapStatic<StatsPage>("/stats");

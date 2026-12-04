@@ -17,7 +17,10 @@ public sealed record BlogPost
     public DateOnly Date { get; init; }
     public string? Description { get; init; }
     public string? Image { get; init; }
+
+    [GroupBy("Tags")]
     public string[]? Tags { get; init; }
+    
     public string RawMarkdown { get; init; } = string.Empty;
 
     // Route tokens for /{Year}/{Month}/{Slug}. A single {Date:yyyy/MM} token can't be used: Bevel strips the format
