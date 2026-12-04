@@ -1,0 +1,357 @@
+@using System.Text.Json
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+@code {
+    private JsonSerializerOptions JsonOptions = JsonSerializerOptions.Web;
+
+    private int PostCount
+        => Data.Posts.Count;
+
+    private int WordCount
+        => Data.Posts.Sum(p => p.WordCount);
+
+    private double AvgWordsPerPost
+        => Data.Posts.Average(p => p.WordCount);
+
+    private int TagCount
+        => Data.Posts.SelectMany(p => p.Tags ?? Array.Empty<string>()).Distinct().Count();
+
+    private BlogPost LatestPost
+        => Data.Posts.OrderByDescending(p => p.Date).First();
+
+    private BlogPost LongestPost
+        => Data.Posts.OrderByDescending(p => p.WordCount).First();
+
+    private BlogPost ShortestPost
+        => Data.Posts.OrderBy(p => p.WordCount).First();
+
+    private double AvgTagsPerPost
+        => Data.Posts.Average(p => p.Tags?.Length ?? 0);
+
+    private double AvgPostsPerTag
+        => Data.Posts.SelectMany(p => p.Tags ?? Array.Empty<string>()).GroupBy(t => t).Average(g => g.Count());
+
+    private (string Tag, int Count) MostUsedTag
+        => Data.Posts
+            .SelectMany(p => p.Tags ?? Array.Empty<string>())
+            .GroupBy(t => t)
+            .OrderByDescending(g => g.Count())
+            .Select(g => (Tag: g.Key, Count: g.Count()))
+            .First();
+
+    private List<(int Year, int Count)> PostsByYear
+        => Data.Posts
+            .GroupBy(p => p.Date.Year)
+            .OrderBy(g => g.Key)
+            .Select(g => (Year: g.Key, Count: g.Count()))
+            .ToList();
+
+    private string PostsByYearJson
+        => JsonSerializer.Serialize(PostsByYear.Select(p => new { p.Year, p.Count }), JsonOptions);
+
+    private string PostsByMonthJson
+        => JsonSerializer.Serialize(PostsByMonth.Select(p => new { p.Month, p.Count }), JsonOptions);
+
+    private List<(string Month, int Count)> PostsByMonth
+        => Data.Posts
+            .GroupBy(p => p.Date.Month)
+            .OrderBy(g => g.Key)
+            .Select(g => (Month: new DateTime(1, g.Key, 1).ToString("MMMM"), Count: g.Count()))
+            .ToList();
+
+    private int LinkCount => LinkCountExternal + LinkCountInternal;
+
+    private int LinkCountExternal
+        => Data.Posts
+            .SelectMany(p => p.ExternalLinks)
+            .Count();
+
+    private int LinkCountInternal
+        => Data.Posts
+            .SelectMany(p => p.InternalLinks)
+            .Count();
+
+    private List<(string Domain, int Count)> LinkedDomains
+        => Data.Posts
+            .SelectMany(p => p.ExternalLinks)
+            .GroupBy(l => new Uri(l).Host)
+            .Where(g => g.Key != "unsplash.com")
+            .Select(g => (Domain: g.Key.Replace("www.", ""), Count: g.Count()))
+            .OrderByDescending(g => g.Count)
+            .Take(5)
+            .ToList();
+
+    private List<(BlogPost Post, int Count)> LinkedPosts
+        => Data.Posts
+            .SelectMany(p => p.InternalLinks)
+            .Select(FindLinkedPost)
+            .OfType<BlogPost>()
+            .GroupBy(p => p)
+            .Select(g => (Post: g.Key, Count: g.Count()))
+            .OrderByDescending(g => g.Count)
+            .Take(5)
+            .ToList();
+
+    // Internal links come in several historical shapes: /yyyy/MM/slug[/][#anchor], /yyyy-MM-dd-slug and
+    // /#/blog/post/yyyy-MM-dd-slug. Links to non-post paths (/images/..., /stats) resolve to null.
+    private BlogPost? FindLinkedPost(string link)
+    {
+        if (link.StartsWith("/#/"))
+            link = link[2..];
+
+        var path = link.Split('#', '?')[0].Trim('/');
+        var segment = Uri.UnescapeDataString(path[(path.LastIndexOf('/') + 1)..]);
+
+        // Old date-prefixed links: the date identifies the post even when its slug has since changed.
+        if (segment.Length > 11
+            && segment[10] == '-'
+            && DateOnly.TryParseExact(segment[..10], "yyyy-MM-dd", out var date))
+        {
+            var onDate = Data.Posts.Where(p => p.Date == date).ToList();
+            if (onDate.Count == 1)
+                return onDate[0];
+            segment = segment[11..];
+        }
+
+        var slug = BevelSlug.Slugify(segment);
+        return Data.Posts.FirstOrDefault(p => p.Slug == slug);
+    }
+}
+
+<SectionContent SectionName="head">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chartist@2/dist/index.min.css" />
+    <link rel="stylesheet" href="@Links.Asset("/css/stat-charts.css")" />
+</SectionContent>
+
+<SectionContent SectionName="postjs">
+    <script src="@Links.Asset("/js/stat-charts.js")" type="module"></script>
+</SectionContent>
+
+<div class="container">
+    <article class="post post--full">
+        <div class="post__inner">
+            <h1 class="post__title">
+                Stats
+            </h1>
+
+            <p>
+                Some generated stats about this blog. <a href="/2022/05/a-stats-page/">Read more about this page</a>.
+            </p>
+
+            <h2>Posts</h2>
+
+            <ul>
+                <li>
+                    <strong>Posts</strong>:
+                    <span class="u-mono">
+                        @PostCount
+                    </span>
+                </li>
+                <li>
+                    <strong>Word Count</strong>:
+                    <span class="u-mono">
+                        @WordCount.ToString("N0")
+                    </span>
+                </li>
+                <li>
+                    <strong>Avg. Words per Post</strong>:
+                    <span class="u-mono">
+                        @AvgWordsPerPost.ToString("N2")
+                    </span>
+                </li>
+                <li>
+                    <strong>Latest Post</strong>:
+                    <a href="@(Links.To<PostPage>(LatestPost))">
+                        @LatestPost.Title
+                    </a>
+                </li>
+                <li>
+                    <strong>Longest Post</strong>:
+                    <a href="@(Links.To<PostPage>(LongestPost))">@LongestPost.Title</a>
+                    (<span class="u-mono">@LongestPost.WordCount</span> words)
+                </li>
+                <li>
+                    <strong>Shortest Post</strong>:
+                    <a href="@(Links.To<PostPage>(ShortestPost))">@ShortestPost.Title</a>
+                    (<span class="u-mono">@ShortestPost.WordCount</span> words)
+                </li>
+            </ul>
+
+            <h2>Tags</h2>
+
+            <ul>
+                <li>
+                    <strong>Tags</strong>:
+                    <span class="u-mono">
+                        @TagCount
+                    </span>
+                </li>
+                <li>
+                    <strong>Avg. Tags per Post</strong>:
+                    <span class="u-mono">
+                        @AvgTagsPerPost.ToString("N2")
+                    </span>
+                </li>
+                <li>
+                    <strong>Avg. Posts per Tag</strong>:
+                    <span class="u-mono">
+                        @AvgPostsPerTag.ToString("N2")
+                    </span>
+                </li>
+                <li>
+                    <strong>Most Used Tag</strong>:
+                    <a href="#">
+                        @MostUsedTag.Tag
+                    </a>
+                    (<span class="u-mono">@MostUsedTag.Count</span> posts)
+                </li>
+            </ul>
+
+            <h2>
+                Years
+            </h2>
+
+            <div class="chart">
+                <div class="ct-chart ct-octave"
+                     id="StatsChart-Years"
+                     data-stats='@PostsByYearJson'>
+                </div>
+            </div>
+
+            <table>
+                <caption class="u-sr-only">Posts by Year</caption>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th style="text-align: right;">Posts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var year in PostsByYear)
+                    {
+                        <tr>
+                            <td>
+                                @year.Year
+                            </td>
+                            <td style="text-align: right;" class="u-mono">
+                                @year.Count
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <h2>
+                Months
+            </h2>
+
+            <div class="chart">
+                <div class="ct-chart ct-octave"
+                     id="StatsChart-Months"
+                     data-stats='@PostsByMonthJson'>
+                </div>
+            </div>
+
+            <table>
+                <caption class="u-sr-only">Posts by Month</caption>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th style="text-align: right;">Posts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var month in PostsByMonth)
+                    {
+                        <tr>
+                            <td>
+                                @month.Month
+                            </td>
+                            <td style="text-align: right;" class="u-mono">
+                                @month.Count
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <h2>Links</h2>
+
+            <ul>
+                <li>
+                    <strong>Total Links</strong>:
+                    @LinkCount
+
+                    <ul>
+                        <li>
+                            <strong>External Links</strong>:
+                            <span class="u-mono">
+                                @LinkCountExternal
+                            </span>
+                        </li>
+                        <li>
+                            <strong>Internal Links</strong>:
+                            <span class="u-mono">
+                                @LinkCountInternal
+                            </span>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Top External Linked Domains</h3>
+
+            <table>
+                <caption class="u-sr-only">Top External Linked Domains</caption>
+                <thead>
+                    <tr>
+                        <th>Domain</th>
+                        <th style="text-align: right;">Links</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (domain, count) in LinkedDomains)
+                    {
+                        <tr>
+                            <td>
+                                @domain
+                            </td>
+                            <td style="text-align: right;" class="u-mono">
+                                @count
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <h3>Top Internal Linked Posts</h3>
+
+            <table>
+                <caption class="u-sr-only">Top Internal Linked Posts</caption>
+                <thead>
+                    <tr>
+                        <th>Post</th>
+                        <th style="text-align: right;">Links</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (post, count) in LinkedPosts)
+                    {
+                        <tr>
+                            <td>
+                                <a href="@(Links.To<PostPage>(post))">
+                                    @post.Title
+                                </a>
+                            </td>
+                            <td style="text-align: right;" class="u-mono">
+                                @count
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </article>
+</div>

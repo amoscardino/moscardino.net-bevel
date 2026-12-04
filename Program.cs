@@ -13,7 +13,7 @@ builder.AddBevel(options =>
 });
 
 // Markdown rendering (Markdig with advanced extensions) for the <MarkdownContent> component.
-builder.Services.AddBevelMarkdown();
+builder.Services.AddSiteMarkdown();
 
 var app = builder.Build();
 
@@ -38,6 +38,8 @@ app.MapStatic<MonthArchivePage>("/{Year}/{Month}", (ISiteData data) => Archives.
 app.MapStatic<MonthArchivePage>("/{Year}/{Month}/page/{PageNumber}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveLaterPage>());
 
 app.MapStatic<SearchPage>("/search");
+app.MapStatic<StyleTestPage>("/style-test");
+app.MapStatic<StatsPage>("/stats");
 
 // Non-HTML static endpoints.
 app.MapStatic(
