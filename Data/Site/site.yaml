@@ -2,3 +2,4 @@ title: "moscardino.net"
 description: "👋 I'm a web developer in Columbus, OH. I like technology, racing, and general nerdiness."
 baseUrl: https://moscardino.net
 copyright: "© 2026 Andrew Moscardino"
+timeZone: America/New_York

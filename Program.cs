@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Bevel.Markdown;
 using MoscardinoNetBevel;
 using MoscardinoNetBevel.Pages;
 
@@ -42,11 +43,12 @@ app.MapStatic<TagPage>("/tags/{Slug}", (ISiteData data) => data.Posts.Tags);
 app.MapStatic<SearchPage>("/search");
 app.MapStatic<StyleTestPage>("/style-test");
 app.MapStatic<StatsPage>("/stats");
+app.MapStatic<PrivacyPage>("/privacy");
 
 // Non-HTML static endpoints.
 app.MapStatic(
     "/rss.xml",
-    (ISiteData data, ISiteLinks links) => BevelResults.Xml(SyndicationBuilder.BuildRss(data.Site, data.Posts, links))
+    (ISiteData data, ISiteLinks links, IBevelMarkdown markdown) => BevelResults.Xml(SyndicationBuilder.BuildRss(data.Site, data.Posts, links, markdown))
 );
 
 app.MapStatic(
