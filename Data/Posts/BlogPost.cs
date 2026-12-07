@@ -10,8 +10,7 @@ namespace MoscardinoNetBevel.Data.Posts;
 [DataSource("Posts", "./**/*.md", OrderBy = "Date desc, Title")]
 public sealed record BlogPost
 {
-    [Unique(IgnoreCase = true)]
-    [Process<TitleSlug>(nameof(Title))]
+    [Unique(IgnoreCase = true), Process<TitleSlugProcessor>(nameof(Title))]
     public string Slug { get; init; } = string.Empty;
     public string Title { get; init; } = string.Empty;
     public DateOnly Date { get; init; }
@@ -48,13 +47,13 @@ public sealed record BlogPost
     public List<string> InternalLinks { get; init; } = [];
 }
 
-public sealed class TitleSlug : IProcessor<string, string>
+public sealed class TitleSlugProcessor : IProcessor<string, string>
 {
     public string Process(string title) => BevelSlug.Slugify(title);
 }
 
 // Collects link targets (not images) from a post's Markdown by walking Markdig's syntax tree, so links inside code are
-// ignored and reference-style links, autolinks and links with titles are all handled.
+// ignored and reference-style links, auto-links and links with titles are all handled.
 public abstract class LinkProcessor(IServiceProvider services) : IProcessor<string, List<string>>
 {
     private readonly MarkdownPipeline pipeline = services.GetRequiredService<IBevelMarkdown>().Pipeline;
@@ -62,12 +61,11 @@ public abstract class LinkProcessor(IServiceProvider services) : IProcessor<stri
     protected abstract bool Include(string url);
 
     public List<string> Process(string markdown)
-        => Markdown.Parse(markdown, pipeline)
-            .Descendants<LinkInline>()
-            .Where(link => !link.IsImage && !string.IsNullOrWhiteSpace(link.Url))
-            .Select(link => link.Url!)
-            .Where(Include)
-            .ToList();
+        => [.. Markdown.Parse(markdown, pipeline)
+                .Descendants<LinkInline>()
+                .Where(link => !link.IsImage && !string.IsNullOrWhiteSpace(link.Url))
+                .Select(link => link.Url!)
+                .Where(Include)];
 }
 
 // Absolute http(s) URLs, including protocol-relative ones ("//example.com").

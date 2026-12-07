@@ -125,6 +125,8 @@
     <link rel="stylesheet" href="@Links.Asset("/css/stat-charts.css")" />
 
     <title>Stats — @Data.Site.Title</title>
+    <CanonicalLink Url="@(Links.To<StatsPage>())" />
+    <OpenGraphTags Title="Stats" Url="@(Links.To<StatsPage>())" Description="Statistics about the posts on this site." />
 </SectionContent>
 
 <SectionContent SectionName="postjs">

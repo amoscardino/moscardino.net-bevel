@@ -3,7 +3,9 @@
 @inject ISiteLinks Links
 
 <SectionContent SectionName="head">
-    <title>@Page.Year@(Page.PageNumber > 1 ? $" (page {Page.PageNumber})" : "") — @Data.Site.Title</title>
+    <title>@PageTitle — @Data.Site.Title</title>
+    <CanonicalLink Url="@Url" />
+    <OpenGraphTags Title="@PageTitle" Url="@Url" Description="@($"Posts from {Page.Year}.")" />
 </SectionContent>
 
 <div class="container">
@@ -33,4 +35,8 @@
 @code {
     [Parameter, EditorRequired]
     public YearArchivePageModel Page { get; set; } = default!;
+
+    private string PageTitle => Page.Year + (Page.PageNumber > 1 ? $" (page {Page.PageNumber})" : "");
+
+    private string Url => Links.YearArchive(Page.Year, Page.PageNumber);
 }

@@ -4,8 +4,12 @@
 
 <SectionContent SectionName="head">
     <title>Style Test — @Data.Site.Title</title>
-    <meta name="description" content="A page to test all the various styles I can think of." />
     <meta name="robots" content="noindex, nofollow" />
+    <CanonicalLink Url="@(Links.To<StyleTestPage>())" />
+    <OpenGraphTags Title="Style Test"
+                   Url="@(Links.To<StyleTestPage>())"
+                   Description="A page to test all the various styles I can think of."
+                   Image="/images/space.jpg" />
 </SectionContent>
 
 <SectionContent SectionName="midstyles">

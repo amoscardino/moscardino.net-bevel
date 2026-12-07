@@ -4,6 +4,8 @@
 
 <SectionContent SectionName="head">
     <title>Search — @Data.Site.Title</title>
+    <CanonicalLink Url="@(Links.To<SearchPage>())" />
+    <OpenGraphTags Title="Search" Url="@(Links.To<SearchPage>())" Description="Search all posts." />
 </SectionContent>
 
 <SectionContent SectionName="postjs">

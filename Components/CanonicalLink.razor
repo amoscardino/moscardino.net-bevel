@@ -1,0 +1,12 @@
+@inject ISiteData Data
+
+@* Goes inside a page's "head" section. *@
+<link rel="canonical" href="@Data.Site.AbsoluteUrl(Url)" />
+
+@code {
+    /// <summary>
+    /// The page's root-relative URL, as ISiteLinks builds it (for example <c>Links.To(Post)</c>).
+    /// </summary>
+    [Parameter, EditorRequired]
+    public string Url { get; set; } = default!;
+}

@@ -4,6 +4,8 @@
 
 <SectionContent SectionName="head">
     <title>@Data.Site.Title</title>
+    <CanonicalLink Url="@Url" />
+    <OpenGraphTags Title="@Data.Site.Title" Url="@Url" />
 </SectionContent>
 
 <div class="container">
@@ -24,4 +26,6 @@
 @code {
     [Parameter, EditorRequired]
     public BevelPagedResult<BlogPost> Page { get; set; } = default!;
+
+    private string Url => Links.To<HomePage>(new { PageNumber = Page.PageNumber });
 }

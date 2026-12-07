@@ -2,12 +2,13 @@
 @inject ISiteData Data
 @inject ISiteLinks Links
 
+<!DOCTYPE html>
+
 <html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="@Data.Site.Description" />
     <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/rss.xml")" />
     <link rel="stylesheet" href="@Links.Asset("/css/normalize.css")" />
     <SectionOutlet SectionName="midstyles" />

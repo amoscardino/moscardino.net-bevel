@@ -5,7 +5,14 @@
 
 <SectionContent SectionName="head">
     <title>@Post.Title — @Data.Site.Title</title>
-    <meta name="description" content="@Post.Description" />
+    <CanonicalLink Url="@Links.To(Post)" />
+    <OpenGraphTags Title="@Post.Title"
+                   Url="@Links.To(Post)"
+                   Description="@Post.Description"
+                   Image="@Post.ImageUrl"
+                   Type="article"
+                   Published="Post.Date"
+                   Tags="Post.Tags" />
 </SectionContent>
 
 @if (Post.HasCodeBlocks)

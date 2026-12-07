@@ -4,6 +4,8 @@
 
 <SectionContent SectionName="head">
     <title>Tag — @Tag.Text — @Data.Site.Title</title>
+    <CanonicalLink Url="@Links.To(Tag)" />
+    <OpenGraphTags Title="@($"Tag — {Tag.Text}")" Url="@Links.To(Tag)" Description="@($"Posts tagged with {Tag.Text}.")" />
 </SectionContent>
 
 <div class="container">
