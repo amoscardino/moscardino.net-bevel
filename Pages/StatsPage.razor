@@ -167,18 +167,18 @@
                 </li>
                 <li>
                     <strong>Latest Post</strong>:
-                    <a href="@(Links.To<PostPage>(LatestPost))">
+                    <a href="@(Links.To(LatestPost))">
                         @LatestPost.Title
                     </a>
                 </li>
                 <li>
                     <strong>Longest Post</strong>:
-                    <a href="@(Links.To<PostPage>(LongestPost))">@LongestPost.Title</a>
+                    <a href="@(Links.To(LongestPost))">@LongestPost.Title</a>
                     (<span class="u-mono">@LongestPost.WordCount</span> words)
                 </li>
                 <li>
                     <strong>Shortest Post</strong>:
-                    <a href="@(Links.To<PostPage>(ShortestPost))">@ShortestPost.Title</a>
+                    <a href="@(Links.To(ShortestPost))">@ShortestPost.Title</a>
                     (<span class="u-mono">@ShortestPost.WordCount</span> words)
                 </li>
             </ul>
@@ -345,7 +345,7 @@
                     {
                         <tr>
                             <td>
-                                <a href="@(Links.To<PostPage>(post))">
+                                <a href="@(Links.To(post))">
                                     @post.Title
                                 </a>
                             </td>

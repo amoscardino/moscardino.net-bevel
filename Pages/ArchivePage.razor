@@ -1,0 +1,49 @@
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+    <title>@PageTitle — @Data.Site.Title</title>
+    <CanonicalLink Url="@Url" />
+    <OpenGraphTags Title="@PageTitle" Url="@Url" Description="@($"Posts from {Page.Title}.")" />
+</SectionContent>
+
+<div class="container">
+    <h1 class="u-sr-only">
+        Posts
+    </h1>
+
+    <div class="post post--listitem post--archive-tag">
+        <div class="post__inner">
+            <p class="post__body">
+                @if (Page.IsYear)
+                {
+                    <text>🗓 Showing posts from all of @Page.Year.
+                    View <a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">all posts</a>.</text>
+                }
+                else
+                {
+                    <text>📆 Showing posts from @Page.Title.
+                    View all of <a href="@Links.To(ArchivePageModel.Link(Page.Year))">@Page.Year</a>.</text>
+                }
+            </p>
+        </div>
+    </div>
+
+    @foreach (var post in Page.Posts)
+    {
+        <PostCard Post="post" />
+    }
+
+    <Pager PageNumber="Page.PageNumber"
+           TotalPages="Page.TotalPages"
+           PageUrl="@(n => Links.To(Page with { PageNumber = n }))" />
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ArchivePageModel Page { get; set; } = default!;
+
+    private string PageTitle => Page.Title + (Page.PageNumber > 1 ? $" (page {Page.PageNumber})" : "");
+
+    private string Url => Links.To(Page);
+}

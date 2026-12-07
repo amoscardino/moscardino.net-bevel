@@ -6,8 +6,11 @@ namespace MoscardinoNetBevel.Data.Posts;
 // Each Markdown file under Data/Posts is one post. The slug is the kebab-cased title (see TitleSlug); the front matter
 // supplies the other fields.
 [DataSource("Posts", "./**/*.md", OrderBy = "Date desc, Title")]
-public sealed record BlogPost
+public sealed record BlogPost : IDatedRoute
 {
+    // The route token for /{**Path} in Program.cs.
+    public string Path => $"{Year}/{Month}/{Slug}";
+
     [Unique(IgnoreCase = true), Process<TitleSlugProcessor>(nameof(Title))]
     public string Slug { get; init; } = string.Empty;
     public string Title { get; init; } = string.Empty;
