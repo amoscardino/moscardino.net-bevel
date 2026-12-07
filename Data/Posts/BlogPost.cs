@@ -1,7 +1,5 @@
 using Bevel.Markdown;
-using Markdig;
-using Markdig.Syntax;
-using Markdig.Syntax.Inlines;
+using MoscardinoNetBevel.Processors;
 
 namespace MoscardinoNetBevel.Data.Posts;
 
@@ -19,7 +17,7 @@ public sealed record BlogPost
 
     [GroupBy("Tags")]
     public string[]? Tags { get; init; }
-    
+
     public string RawMarkdown { get; init; } = string.Empty;
 
     // Route tokens for /{Year}/{Month}/{Slug}. A single {Date:yyyy/MM} token can't be used: Bevel strips the format
@@ -35,6 +33,9 @@ public sealed record BlogPost
             ? Image
             : "/" + Image;
 
+    [Process<ThumbnailProcessor>(nameof(Image))]
+    public string? Thumbnail { get; init; }
+
     public bool HasCodeBlocks => RawMarkdown.Contains("```");
 
     [Process<WordCountProcessor>(nameof(RawMarkdown))]
@@ -45,39 +46,4 @@ public sealed record BlogPost
 
     [Process<InternalLinkProcessor>(nameof(RawMarkdown))]
     public List<string> InternalLinks { get; init; } = [];
-}
-
-public sealed class TitleSlugProcessor : IProcessor<string, string>
-{
-    public string Process(string title) => BevelSlug.Slugify(title);
-}
-
-// Collects link targets (not images) from a post's Markdown by walking Markdig's syntax tree, so links inside code are
-// ignored and reference-style links, auto-links and links with titles are all handled.
-public abstract class LinkProcessor(IServiceProvider services) : IProcessor<string, List<string>>
-{
-    private readonly MarkdownPipeline pipeline = services.GetRequiredService<IBevelMarkdown>().Pipeline;
-
-    protected abstract bool Include(string url);
-
-    public List<string> Process(string markdown)
-        => [.. Markdown.Parse(markdown, pipeline)
-                .Descendants<LinkInline>()
-                .Where(link => !link.IsImage && !string.IsNullOrWhiteSpace(link.Url))
-                .Select(link => link.Url!)
-                .Where(Include)];
-}
-
-// Absolute http(s) URLs, including protocol-relative ones ("//example.com").
-public sealed class ExternalLinkProcessor(IServiceProvider services) : LinkProcessor(services)
-{
-    protected override bool Include(string url)
-        => Uri.TryCreate(url.StartsWith("//") ? "https:" + url : url, UriKind.Absolute, out var uri)
-           && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
-}
-
-// Root-relative URLs on this site ("/2021/05/some-post/").
-public sealed class InternalLinkProcessor(IServiceProvider services) : LinkProcessor(services)
-{
-    protected override bool Include(string url) => url.StartsWith('/') && !url.StartsWith("//");
 }

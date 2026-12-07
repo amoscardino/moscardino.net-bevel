@@ -9,6 +9,7 @@
   <ItemGroup>
     <PackageReference Include="Bevel" Version="0.10.0" />
     <PackageReference Include="Bevel.Markdown" Version="0.10.0" />
+    <PackageReference Include="Meziantou.Framework.Imaging" Version="1.2.24" />
   </ItemGroup>
 
 </Project>

@@ -8,8 +8,8 @@
         <NewBadge Post="Post" />
     </div>
 
-    <div class="post__inner @(Post.ImageUrl != null ? "post__inner--with-image" : "")"
-         style="--post-image: url('@Post.ImageUrl');">
+    <div class="post__inner @(Post.Thumbnail != null ? "post__inner--with-image" : "")"
+         style="--post-image: url('@Post.Thumbnail');">
         <h2 class="post__title">
             @Post.Title
         </h2>
