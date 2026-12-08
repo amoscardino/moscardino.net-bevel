@@ -1,0 +1,23 @@
+@inject ISiteLinks Links
+
+<div class="post post--listitem post--archive-tag">
+    <div class="post__inner">
+        <p class="post__body">
+            @if (Page.IsYear)
+            {
+                <text>🗓 Showing posts from all of @Page.Year.
+                    View <a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">all posts</a>.</text>
+                }
+                else
+                {
+                    <text>📆 Showing posts from @Page.Title.
+                        View all of <a href="@Links.To(ArchivePageModel.Link(Page.Year))">@Page.Year</a>.</text>
+                    }
+                </p>
+            </div>
+        </div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ArchivePageModel Page { get; set; } = default!;
+}

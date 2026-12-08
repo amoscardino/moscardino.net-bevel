@@ -67,39 +67,7 @@
     </article>
 </div>
 
-<aside class="container">
-    <span class="u-sr-only">Date & Tags</span>
-
-    <ul class="tag-list">
-        @if (Post.Tags != null)
-        {
-            foreach (var tag in Post.Tags)
-            {
-                var tagObject = Data.Posts.Tags.First(t => t.Text == tag);
-
-                <li class="tag-list__item">
-                    <a href="@(Links.To<TagPage>(tagObject))">
-                        @tag
-                    </a>
-                </li>
-            }
-        }
-    </ul>
-
-    <ul class="tag-list">
-        <li class="tag-list__item tag-list__item--date-month">
-            <a href="@Links.To(ArchivePageModel.Link(Post.Year, Post.Month))">
-                @Post.Date.ToString("MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)
-            </a>
-        </li>
-
-        <li class="tag-list__item tag-list__item--date-year">
-            <a href="@Links.To(ArchivePageModel.Link(Post.Year))">
-                @Post.Date.ToString("yyyy", System.Globalization.CultureInfo.InvariantCulture)
-            </a>
-        </li>
-    </ul>
-</aside>
+<PostTags Post="Post" />
 
 @code {
     private const string TocMarker = "<!-- toc -->";
