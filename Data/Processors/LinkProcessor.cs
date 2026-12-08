@@ -3,7 +3,7 @@ using Markdig;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
 
-namespace MoscardinoNetBevel.Processors;
+namespace MoscardinoNetBevel.Data.Processors;
 
 // Collects link targets (not images) from a post's Markdown by walking Markdig's syntax tree, so links inside code are
 // ignored and reference-style links, auto-links and links with titles are all handled.

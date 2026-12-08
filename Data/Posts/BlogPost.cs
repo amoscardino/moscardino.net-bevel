@@ -1,5 +1,5 @@
 using Bevel.Markdown;
-using MoscardinoNetBevel.Processors;
+using MoscardinoNetBevel.Data.Processors;
 
 namespace MoscardinoNetBevel.Data.Posts;
 

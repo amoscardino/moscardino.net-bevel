@@ -1,4 +1,4 @@
-namespace MoscardinoNetBevel.Processors;
+namespace MoscardinoNetBevel.Data.Processors;
 
 public sealed class TitleSlugProcessor : IProcessor<string, string>
 {

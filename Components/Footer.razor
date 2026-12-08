@@ -19,6 +19,12 @@
             <a href="@(Links.To<StatsPage>())" class="footer__link">Stats</a>
         </p>
 
-        <p>@Data.Site.Copyright</p>
+        <p>@Data.Site.Copyright · Site Version @Data.Build.Version (@Data.Build.Git.ShortHash)</p>
+
+        <p class="footer__badges">
+            <a href="https://khalidabuhakmeh.github.io/bevel/">
+                <img src="/images/built-with.gif" width="88" height="31" alt="Built with Bevel">
+            </a>
+        </p>
     </div>
 </footer>

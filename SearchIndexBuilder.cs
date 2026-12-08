@@ -15,7 +15,8 @@ public static partial class SearchIndexBuilder
         string Date,
         string? Description,
         string[] Tags,
-        string Body);
+        string Body,
+        string? Thumbnail);
 
     public static IReadOnlyList<SearchDocument> Build(IReadOnlyList<BlogPost> posts, ISiteLinks links)
         => [.. posts.Select((post, i) => new SearchDocument(
@@ -25,7 +26,8 @@ public static partial class SearchIndexBuilder
                 Date: post.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
                 Description: post.Description,
                 Tags: post.Tags ?? [],
-                Body: ToPlainText(post.RawMarkdown)))];
+                Body: ToPlainText(post.RawMarkdown),
+                Thumbnail: post.Thumbnail))];
 
     // Same extensions the site renders with (tables, footnotes, ...) so their syntax doesn't leak into the text.
     private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder().UseAdvancedExtensions().Build();

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Bevel.Markdown;
 using MoscardinoNetBevel;
+using MoscardinoNetBevel.Data;
 using MoscardinoNetBevel.Pages;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,7 @@ builder.AddBevel(options =>
     options.OutputStyle = BevelOutputStyle.DirectoryIndex;
     options.OutputPath = "dist";
     options.CleanOutputDirectory = true;
+    options.TrailingSlash = BevelTrailingSlash.Never;
 });
 
 // Markdown rendering (Markdig with advanced extensions) for the <MarkdownContent> component.
@@ -24,12 +26,13 @@ app.UseStatusCodePagesWithReExecute("/404.html");
 app.MapStatic<NotFoundPage>("/404.html");
 
 // Home is a paged collection: page 1 is served at "/", the rest at /page/{PageNumber}.
-app.MapStaticPaged<HomePage>("/page/{PageNumber}", (ISiteData data) => data.Posts, mapFirstPageAtRoot: true);
+app.MapStaticPaged<HomePage>("/page/{PageNumber}", (ISiteData data) => data.Posts, pageSize: Archives.PageSize, mapFirstPageAtRoot: true);
 
-// Everything under /yyyy is one registration: posts (/yyyy/mm/slug)
-// and archives (/yyyy, /yyyy/mm, .../page/n). Each item supplies its own Path.
-app.MapStatic<DatedPage>("/{**Path}",
-    (ISiteData data) => Archives.Routes(data.Posts));
+// Everything under /yyyy is one registration:
+// - posts (/yyyy/mm/slug)
+// - archives (/yyyy, /yyyy/mm, .../page/n).
+// Each item supplies its own Path.
+app.MapStatic<DatedPage>("/{**Path}", (ISiteData data) => Archives.Routes(data.Posts));
 
 app.MapStatic<TagsPage>("/tags");
 app.MapStatic<TagPage>("/tags/{Slug}", (ISiteData data) => data.Posts.Tags);

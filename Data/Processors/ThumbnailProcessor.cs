@@ -1,7 +1,7 @@
 using Meziantou.Framework.Imaging;
 using Meziantou.Framework.Imaging.Formats;
 
-namespace MoscardinoNetBevel.Processors;
+namespace MoscardinoNetBevel.Data.Processors;
 
 // Turns a post's front-matter image ("/images/foo.jpg" or "images/foo.jpg") into a small inline thumbnail: the file
 // under wwwroot is cropped to fill 150x50, encoded as lossy WebP and returned as a base64 data URL. Absolute (remote)

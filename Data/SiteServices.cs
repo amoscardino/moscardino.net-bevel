@@ -1,6 +1,6 @@
 using Bevel.Markdown;
 
-namespace MoscardinoNetBevel;
+namespace MoscardinoNetBevel.Data;
 
 // Shared service registration so build-time processors (DataStartup) and render-time components (Program.cs) use the
 // same Markdown pipeline.
