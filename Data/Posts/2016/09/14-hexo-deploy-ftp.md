@@ -3,7 +3,6 @@ title: FTP Deployments with Hexo
 date: 2016-09-14
 description: Automating deployments with Hexo
 tags: [Hexo, Blog]
-alias: /2016-09-14-hexo-deploy-ftp/index.html
 ---
 
 I think this might be the last big missing puzzle piece to this blog: easy deployments.

@@ -4,7 +4,6 @@ date: 2017-04-27
 description: Managing some chaos.
 image: /images/plex.png
 tags: [Plex]
-alias: /2017-04-27-plex/index.html
 ---
 
 A couple of years ago I decided to get a little computer and start using [Plex](https://www.plex.tv/). I have had a hard drive full of movies, TV shows, and other assorted media since college, but watching them always involved hooking up my laptop to a TV. It was a pain.
@@ -20,7 +19,7 @@ Plex will scan your libraries (which are just folders full of files), match your
 There are two things Plex does that make it worth the effort of the set up:
 
 1. Streaming. Plex can stream your media to your device no matter where you are, including away from the server. Granted, you are limited by the upstream bandwidth wherever your server is, but that is usually enough to get by. There are even other options to get around that, too, but I'll get to that.
-1. Transcoding. Plex doesn't really care what format your media is in, nor if your device can play that format. If you want to watch a movie on a device that can't natively play the codec or container, Plex will transcode it on the fly. Having multiple people streaming and transcoding at once can be pretty taxing on the server, but luckily [I recently added some overhead](/2017-01-06-pc-update-3/). Plus if the file *can* be played natively, Plex will direct-stream it and save you some power.
+1. Transcoding. Plex doesn't really care what format your media is in, nor if your device can play that format. If you want to watch a movie on a device that can't natively play the codec or container, Plex will transcode it on the fly. Having multiple people streaming and transcoding at once can be pretty taxing on the server, but luckily [I recently added some overhead](/2017/01/heart-of-gold-build-update-3). Plus if the file *can* be played natively, Plex will direct-stream it and save you some power.
 
 With these two features, Plex becomes a wonderful catch-all service. Throw anything into it and it will handle it. Plus you can watch on just about any device and from just about anywhere.
 

@@ -3,7 +3,6 @@ title: The iPhone X
 date: 2017-11-30
 description: Thoughts and observations on a new(er) phone.
 tags: [iPhone, Apple, iOS]
-alias: /2017-11-30-iphone-x/index.html
 ---
 
 I ordered an iPhone X about 3 weeks ago and it came earlier this week. Here are some observations after a couple of days.
@@ -22,7 +21,7 @@ I always loved WebOS, at least in theory. It looked amazing and I love that iOS 
 
 ## Like: Face ID
 
-I love Windows Hello on my [Surface](/2016-05-25-surface-pro). It's fast and I almost never think about it. I almost never see the lock screen in Windows. Face ID's recognition seems to be just as good and just as fast.
+I love Windows Hello on my [Surface](/2016/05/surface-pro-4). It's fast and I almost never think about it. I almost never see the lock screen in Windows. Face ID's recognition seems to be just as good and just as fast.
 
 ## Like: Switching Between Apps
 

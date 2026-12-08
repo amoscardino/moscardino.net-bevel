@@ -3,7 +3,6 @@ title: RSS and Sharing Tags in Hexo
 date: 2016-08-10
 description: Discovering new things is fun.
 tags: [Blog, Hexo]
-alias: /2016-08-10-rss-meta-hexo/index.html
 ---
 
 I've grown to love using [Hexo](http://hexo.io) for my blog. Writing posts is as easy as creating a new markdown file and writing away. A simple command to build, a little FTP, and a new post is live.

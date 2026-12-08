@@ -3,7 +3,6 @@ title: New Gear
 date: 2016-05-30
 description: Thoughts on the Top Gear "reboot."
 tags: [TV]
-alias: /2016-05-30-new-gear/index.html
 ---
 
 Well, the new Top Gear premiered minus the old trio of hosts. It was, well, different while trying to be the same.

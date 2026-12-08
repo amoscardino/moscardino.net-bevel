@@ -4,7 +4,6 @@ date: 2016-12-11
 description: Playing with some new styles.
 image: /images/squares-header.png
 tags: [Hexo, Blog]
-alias: /2016-12-11-new-theme/index.html
 ---
 
 If you hadn't noticed, the look of the site has changed slightly. While I did kind of like the raw Bootstrap look, it was always meant as a placeholder for a better, more custom theme.

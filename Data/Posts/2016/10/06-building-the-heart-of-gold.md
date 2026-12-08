@@ -3,7 +3,6 @@ title: Building the Heart of Gold
 date: 2016-10-06
 description: I'm going to build a gaming PC.
 tags: [Games, PC Build]
-alias: /2016-10-06-building-the-heart-of-gold/index.html
 ---
 
 I recently decided I wanted to build a gaming PC. I'm calling it the Heart of Gold. It will be fun.

@@ -4,10 +4,9 @@ date: 2017-01-06
 description: It's done! (sort of)
 image: /images/heart-of-gold.jpg
 tags: [Games, PC Build]
-alias: /2017-01-06-pc-update-3/index.html
 ---
 
-Over the long weekend(s), I bought the last part to complete my gaming PC, [Heart of Gold](/2016-10-06-building-the-heart-of-gold): The GPU.
+Over the long weekend(s), I bought the last part to complete my gaming PC, [Heart of Gold](/2016/10/building-the-heart-of-gold): The GPU.
 
 ### GPU
 

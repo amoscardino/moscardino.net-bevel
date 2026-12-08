@@ -3,7 +3,6 @@ title: Hexo
 date: 2016-06-23
 description: In which I rewrite my entire blog.
 tags: [Hexo, Blog]
-alias: /2016-06-23-hexo/index.html
 ---
 
 I gave up on my new blog already. I came to the realization that using Angular and having it entirely powered on the front-end was just too limiting. I couldn't figure out good a way to add the correct meta tags for each post. I couldn't figure out a way to make RSS work. Having the post metadata separate from the post content just made it not work.

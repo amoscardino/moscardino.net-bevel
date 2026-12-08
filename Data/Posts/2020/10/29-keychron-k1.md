@@ -12,7 +12,7 @@ But since I started working from home, my keyboard has been a weird source of an
 
 ## The Code Keyboard
 
-For more than 5 years now, I've used a [Code Keyboard](/2017/12/inputs#Keyboard-WASD-Code-Keyboard) (v2, 104 key, Cherry MX Clear switches). It's a truly great keyboard. It's sturdy and a joy to type on. The design is understated and simple, but all the details are well thought-out. The cable can be routed out of many places. The backlight is even and can be set to one of 7 levels. And there are switches on the back to change the alt/super key layouts and to disable things like caps lock.
+For more than 5 years now, I've used a [Code Keyboard](/2017/12/inputs#keyboard-wasd-code-keyboard) (v2, 104 key, Cherry MX Clear switches). It's a truly great keyboard. It's sturdy and a joy to type on. The design is understated and simple, but all the details are well thought-out. The cable can be routed out of many places. The backlight is even and can be set to one of 7 levels. And there are switches on the back to change the alt/super key layouts and to disable things like caps lock.
 
 But it's also a full-sized keyboard with a number pad. Which makes it super wide. I'm not really sure why this has started to bug me more at home, but I've begun to notice how far my arm has to reach to get to my trackpad. It's not unusable, just uncomfortable enough to make me look at other keyboards.
 

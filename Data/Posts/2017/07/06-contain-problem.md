@@ -3,7 +3,6 @@ title: Solving the Contain Problem
 date: 2017-07-06
 description: Fixing an annoying layout issue.
 tags: [LexiTiles, Web, Development]
-alias: /2017-07-06-contain-problem/index.html
 ---
 
 I've been toying with the idea of making [LexiTiles](/2016/05/lexitiles/) 2 for a while now. One of the major roadblocks is that I have yet to sit down and learn Angular and Ionic (current versions of each, not 1.X). The other major issue is the layout of the game board.

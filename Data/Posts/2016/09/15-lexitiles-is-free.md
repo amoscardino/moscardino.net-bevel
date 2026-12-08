@@ -4,7 +4,6 @@ date: 2016-09-15
 description: LexiTiles is now free for everyone.
 image: /images/lexitiles/lexitiles-header.png
 tags: [LexiTiles, Apps, Games]
-alias: /2016-09-15-lexitiles-is-free/index.html
 ---
 
 Yesterday I made [LexiTiles](/2016/05/lexitiles/), my word game for iOS and Android, free to download. It previously cost $0.99.

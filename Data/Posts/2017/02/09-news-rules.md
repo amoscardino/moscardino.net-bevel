@@ -4,7 +4,6 @@ date: 2017-02-09
 description: Ways to keep up with the times while staying sane.
 image: /images/mall-clock.jpg
 tags: [Politics]
-alias: /2017-02-09-news-rules/index.html
 ---
 
 The world is an exhausting place. Keeping up with it is just not possible without losing your mind.

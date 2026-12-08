@@ -3,7 +3,6 @@ title: LexiTiles
 date: 2016-05-26
 description: A word game for iOS and Android.
 tags: [LexiTiles, Apps, Games]
-alias: /2016-05-26-lexitiles/index.html
 ---
 
 > Update: LexiTiles is pretty much gone. I have no real incentive to keep up the app and don't want to keep paying the developer fees to Apple. It may come back at some point.

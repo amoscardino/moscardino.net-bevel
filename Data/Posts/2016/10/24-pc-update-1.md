@@ -3,10 +3,9 @@ title: Heart of Gold - Build Update 1
 date: 2016-10-24
 description: What I have and what I need.
 tags: [Games, PC Build]
-alias: /2016-10-24-pc-update-1/index.html
 ---
 
-My new PC build, [The Heart of Gold](/2016-10-06-building-the-heart-of-gold), is coming along nicely. Here's what I have so far:
+My new PC build, [The Heart of Gold](/2016/10/building-the-heart-of-gold), is coming along nicely. Here's what I have so far:
 
 ### Processor
 

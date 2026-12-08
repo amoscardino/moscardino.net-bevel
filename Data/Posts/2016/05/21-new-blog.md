@@ -3,7 +3,6 @@ title: New Blog
 date: 2016-05-21
 description: In which I explain this new blog thing and how it works.
 tags: [Blog]
-alias: /2016-05-21-new-blog/index.html
 ---
 
 I have done what it seems like every web developer does at one point or another: I wrote a blog system. Mine is a bit different, though. Since I am primarily a front-end developer (well, I enjoy front-end more, anyway), I didn't want to create a blog system using *any* back-end framework.
@@ -32,4 +31,4 @@ I built a blog. It's simple, it's not perfect, it's rough in some places, but it
 
 ## Update: Hexo
 
-I've given up on this idea and am [trying something new](/2016-06-23-hexo).
+I've given up on this idea and am [trying something new](/2016/06/hexo).

@@ -3,7 +3,6 @@ title: Politics
 date: 2016-07-29
 description: Thoughts on the 2016 election so far.
 tags: [Politics]
-alias: /2016-07-29-politics/index.html
 ---
 
 I haven't blogged in a while, so let's get back to it in a way that'll make someone angry: let's talk politics!

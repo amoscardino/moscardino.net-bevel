@@ -3,7 +3,6 @@ title: The iPhone 7 Plus
 date: 2016-10-04
 description: Thoughts and observations on a new phone.
 tags: [iPhone, Apple]
-alias: /2016-10-04-iphone-7-plus/index.html
 ---
 
 I got an iPhone 7 Plus about a week ago. It's as wonderful as you'd expect it to be, with some weird shortcomings.

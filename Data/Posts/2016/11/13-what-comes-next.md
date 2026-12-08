@@ -3,7 +3,6 @@ title: What Comes Next?
 date: 2016-11-13
 description: Moving forward after a big step backwards.
 tags: [Politics]
-alias: /2016-11-13-what-comes-next/index.html
 ---
 
 This was a very hard week. Clinton lost the presidential election (-ish), and Trump is now the president-elect. This is all sorts of bad.

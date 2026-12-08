@@ -3,10 +3,9 @@ title: Heart of Gold - Build Update 2
 date: 2016-10-31
 description: IT'S ALIVE!
 tags: [Games, PC Build]
-alias: /2016-10-31-pc-update-2/index.html
 ---
 
-Yesterday I bought the last pieces of my [PC build](/2016-10-06-building-the-heart-of-gold) that I needed to make it boot: the SSD and memory.
+Yesterday I bought the last pieces of my [PC build](/2016/10/building-the-heart-of-gold) that I needed to make it boot: the SSD and memory.
 
 ### SSD
 

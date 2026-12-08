@@ -3,7 +3,6 @@ title: Placeholder Matching
 date: 2016-09-12
 description: Matching input and dropdown placeholder styles (mostly).
 tags: [Web, Development]
-alias: /2016-09-12-placeholder-matching/index.html
 ---
 
 This issue came up at work today. On the site we're working on, placeholders are a light gray (as they usually are), and actual values in the inputs and dropdowns are supposed to be blue (I used red below for clarity). But dropdowns in HTML don't really have a placeholder equivalent. Rather they have options with no values. I call them dummy options. Options are, well, [difficult to style](https://css-tricks.com/dropdown-default-styling/).

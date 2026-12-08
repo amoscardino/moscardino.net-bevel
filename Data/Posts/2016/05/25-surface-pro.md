@@ -4,7 +4,6 @@ date: 2016-05-25
 image: /images/surface-pro/surface.jpg
 description: In which I got a Surface Pro 4.
 tags: [Laptops, Surface]
-alias: /2016-05-25-surface-pro/index.html
 ---
 
 I have used a MacBook since the summer of 2009. I got a 13 inch MacBook Pro (the unibody model) before going to college. That machine was a workhorse and lasted through three hard drives and three and a half years of school. Before graduating, I got a 15 inch Retina MacBook Pro. Recently, even though the MacBook is still chugging along nicely, the AppleCare expired on it. Since my trusty 13 inch started acting up right as it's AppleCare went, I decided to play it safe and get me something new.

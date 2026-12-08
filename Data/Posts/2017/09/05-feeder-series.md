@@ -4,10 +4,9 @@ date: 2017-09-05
 description: The best racing is not in F1.
 image: /images/f-1600-canada-2017.jpg
 tags: [Racing]
-alias: /2017-09-05-feeder-series/index.html
 ---
 
-F1 is really [good](/2017-03-29-f1-2017) this year. IndyCar has been a constant source of amazing racing since I began following the series in 2012. Recently though, I started watching their feeder series, F2 and Indy Lights, respectively, and I have to say: the best racing is not at the top.
+F1 is really [good](/2017/03/f1-in-2017) this year. IndyCar has been a constant source of amazing racing since I began following the series in 2012. Recently though, I started watching their feeder series, F2 and Indy Lights, respectively, and I have to say: the best racing is not at the top.
 
 ## Indy Lights
 

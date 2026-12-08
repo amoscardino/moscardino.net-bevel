@@ -78,8 +78,6 @@ The resulting JSON file looks something like this:
 
 Wonderful! It has all the data I'd like to search and all the data I'd like to display.
 
-> You can see the [entire generated file here](/posts.json). It's not small, around 220KB, but it compresses very well.
-
 ## Building the Index
 
 The next step is to load the JSON file and create a Lunr index from it. This part is actually quite easy:

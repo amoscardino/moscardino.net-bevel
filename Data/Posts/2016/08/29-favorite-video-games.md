@@ -3,7 +3,6 @@ title: Favorite Video Games
 date: 2016-08-29
 description: My 10 favorite games.
 tags: [Games]
-alias: /2016-08-29-favorite-video-games/index.html
 ---
 
 Living in Columbus basically means that [COSI](http://cosi.org/) is the greatest place in the world. Yesterday, the wife and I went to COSI to see their "Game Masters" exhibition before it left. It was great, showcasing lots of video game history with a focus on the creators and playable games.

@@ -4,7 +4,6 @@ date: 2017-05-02
 description: Version 3.0 is out!
 image: /images/stir-trek.png
 tags: [Stir Trek, App, Ionic]
-alias: /2017-05-02-stir-trek-app/index.html
 ---
 
 Stir Trek is this coming Friday (May 5, 2017), and my new app is out just in time.

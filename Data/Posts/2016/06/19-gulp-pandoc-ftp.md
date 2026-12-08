@@ -3,7 +3,6 @@ title: Automating Markdown and FTP with Gulp
 date: 2016-06-19
 description: Making this blogging thing way easier.
 tags: [Markdown, Blog]
-alias: /2016-06-19-gulp-pandoc-ftp/index.html
 ---
 
 One of the issues with rolling your own blog system is friction. Most pre-made bogging system have devoted lots of effort to making new posts as easy and simple as possible. My blog is still pretty rough around the edges and making new posts is kind of a hassle. Until this weekend when I decided to see how I could automate the process and reduce the friction in creating new posts.
@@ -74,4 +73,4 @@ The best part of this is that vinyl-ftp can determine which files have changed a
 
 I've now automated the most annoying parts of my blogging process. There's clearly more to do, but it is a great start and a fun little exploration into new (for me) Gulp plugins.
 
-> **Update**: I don't use either of these anymore. I rewrote this whole blog using [Hexo](https://hexo.io). [Read about that here](/2016-06-23-hexo).
+> **Update**: I don't use either of these anymore. I rewrote this whole blog using [Hexo](https://hexo.io). [Read about that here](/2016/06/hexo).

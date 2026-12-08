@@ -4,7 +4,6 @@ date: 2016-09-07
 description: The company I work for needs more people!
 image: /images/awh-logo.png
 tags: [AWH]
-alias: /2016-09-07-awh-hiring/index.html
 ---
 
 I've worked for [AWH](http://awh.net) since May of 2013. I started a week after I graduated from Marietta. The company has always been small (around 10-15 developers) and I've gotten to work on a huge variety of projects. It's always been a fun place to work, with a pretty relaxed atmosphere and lots of great little perks (3D printer, [Starship Simulator](https://www.yelp.com/biz/gaming-nomads-london), [Stir Trek](http://stirtrek.com/), etc).
