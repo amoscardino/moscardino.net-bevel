@@ -1,0 +1,16 @@
+@layout MainLayout
+
+@switch (Item)
+{
+    case BlogPost post:
+        <PostPage Post="post" />
+        break;
+    case ArchivePageModel archive:
+        <ArchivePage Page="archive" />
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IDatedRoute Item { get; set; } = default!;
+}

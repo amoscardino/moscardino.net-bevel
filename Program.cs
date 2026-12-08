@@ -26,16 +26,10 @@ app.MapStatic<NotFoundPage>("/404.html");
 // Home is a paged collection: page 1 is served at "/", the rest at /page/{PageNumber}.
 app.MapStaticPaged<HomePage>("/page/{PageNumber}", (ISiteData data) => data.Posts, mapFirstPageAtRoot: true);
 
-// One page per post. The item type comes from the delegate's return type and flows into the page's typed [Parameter];
-// route tokens bind to item properties.
-app.MapStatic<PostPage>("/{Year}/{Month}/{Slug}", (ISiteData data) => data.Posts);
-
-// Date archives: /yyyy lists a year's posts by month, /yyyy/mm lists one month's posts.
-// Each archive is paged within itself: page 1 at the archive route, the rest at .../page/{PageNumber}.
-app.MapStatic<YearArchivePage>("/{Year}", (ISiteData data) => Archives.YearPages(data.Posts).OfType<YearArchiveFirstPage>());
-app.MapStatic<YearArchivePage>("/{Year}/page/{PageNumber}", (ISiteData data) => Archives.YearPages(data.Posts).OfType<YearArchiveLaterPage>());
-app.MapStatic<MonthArchivePage>("/{Year}/{Month}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveFirstPage>());
-app.MapStatic<MonthArchivePage>("/{Year}/{Month}/page/{PageNumber}", (ISiteData data) => Archives.MonthPages(data.Posts).OfType<MonthArchiveLaterPage>());
+// Everything under /yyyy is one registration: posts (/yyyy/mm/slug)
+// and archives (/yyyy, /yyyy/mm, .../page/n). Each item supplies its own Path.
+app.MapStatic<DatedPage>("/{**Path}",
+    (ISiteData data) => Archives.Routes(data.Posts));
 
 app.MapStatic<TagsPage>("/tags");
 app.MapStatic<TagPage>("/tags/{Slug}", (ISiteData data) => data.Posts.Tags);
