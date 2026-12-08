@@ -22,191 +22,210 @@
 
 <img src="/images/space.jpg" class="post__image" alt="" />
 
-<h1 class="post__title">
-    Style Test
-</h1>
+<div class="container">
+    <article class="post post--full">
+        <div class="post__inner">
+            <h1 class="post__title">
+                Style Test
+            </h1>
 
-<p class="post__lead">
-    A page to test all the various styles I can think of.
-</p>
+            <p class="post__lead">
+                A page to test all the various styles I can think of.
+            </p>
 
-<div class="post__body">
-    <p>This page exists so I can test my styles out. You can ignore it.</p>
-    <p>This paragraph is to test the inline formatting. Here is
-        <a target="_blank" href="https://xkcd.com" rel="external nofollow noreferrer noopener">an external link</a> and
-        an <a href="/tags">internal link</a>.
-        This sentence contains <strong>some bold</strong> text. Something in this <em>sentence is in italics</em>. Here
-        is some inline code: <code>dotnet run</code> or <code>npm install --global</code>. What else can we do? Oh,
-        <s>strikethrough</s> is a thing!
-    </p>
-    <div class="post__toc">
-        <ul>
-            <li><a href="#heading-2">Heading 2</a>
+            <div class="post__body">
+                <p>This page exists so I can test my styles out. You can ignore it.</p>
+                <p>
+                    This paragraph is to test the inline formatting.
+                    Here is <a target="_blank" href="https://xkcd.com" rel="external nofollow noreferrer noopener">an
+                    external
+                    link</a> and
+                    an <a href="/tags">internal link</a>.
+                    This sentence contains <strong>some bold</strong> text. Something in this <em>sentence is in
+                    italics</em>. Here
+                    is some inline code: <code>dotnet run</code> or <code>npm install --global</code>. What else can we
+                    do? Oh,
+                    <s>strikethrough</s> is a thing!
+                </p>
+                <div class="post__toc">
+                    <ul>
+                        <li><a href="#heading-2">Heading 2</a>
+                            <ul>
+                                <li><a href="#heading-3">Heading 3</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <h2><span id="heading-2">Heading 2</span></h2>
+                <p>Heading 2? Where’s Heading 1? It’s the post title, duh. “Style Test” in this case. Back to testing
+                    content now.
+                </p>
+                <p>Let’s start with an unordered list<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>.
+                    We’ll mix
+                    in some inline formatting and a nested list, too.
+                </p>
                 <ul>
-                    <li><a href="#heading-3">Heading 3</a></li>
+                    <li>Unordered list!</li>
+                    <li>Unordered list! With <strong>bold</strong> text!
+                        <ul>
+                            <li>Nested list!</li>
+                            <li>Nested list!</li>
+                        </ul>
+                    </li>
+                    <li>Unordered list! With <em>italics</em> text!</li>
+                    <li>Unordered list!</li>
                 </ul>
-            </li>
-        </ul>
-    </div>
-    <h2><span id="heading-2">Heading 2</span></h2>
-    <p>Heading 2? Where’s Heading 1? It’s the post title, duh. “Style Test” in this case. Back to testing content now.
-    </p>
-    <p>Let’s start with an unordered list<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>. We’ll mix
-        in some inline formatting and a nested list, too.
-    </p>
-    <ul>
-        <li>Unordered list!</li>
-        <li>Unordered list! With <strong>bold</strong> text!
-            <ul>
-                <li>Nested list!</li>
-                <li>Nested list!</li>
-            </ul>
-        </li>
-        <li>Unordered list! With <em>italics</em> text!</li>
-        <li>Unordered list!</li>
-    </ul>
-    <p>All good? I hope so. If not I need to fix something.</p>
-    <p>How about some color swatches?</p>
-    <div class="color-swatches">
-        <div style="--swatch-color: var(--color-main-darkest);"></div>
-        <div style="--swatch-color: var(--color-main-darker);"></div>
-        <div style="--swatch-color: var(--color-main);"></div>
-        <div style="--swatch-color: var(--color-main-lighter);"></div>
-        <div style="--swatch-color: var(--color-main-lightest);"></div>
-        <div style="--swatch-color: var(--color-alt-darkest);"></div>
-        <div style="--swatch-color: var(--color-alt-darker);"></div>
-        <div style="--swatch-color: var(--color-alt);"></div>
-        <div style="--swatch-color: var(--color-alt-lighter);"></div>
-        <div style="--swatch-color: var(--color-alt-lightest);"></div>
-        <div style="--swatch-color: var(--color-white);"></div>
-        <div style="--swatch-color: var(--color-gray);"></div>
-        <div style="--swatch-color: var(--color-black);"></div>
-        <div style="--swatch-color: var(--color-black-transparent);"></div>
-        <div style="--swatch-color: var(--color-black-very-transparent);"></div>
-    </div>
-    <h3><span id="heading-3">Heading 3</span></h3>
-    <p>Below is a block quote. I use these as asides, mostly. Probably not what I should be doing.</p>
-    <blockquote>
-        <p>
-            Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec felis sed
-            quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
-        </p>
-    </blockquote>
-    <p>Now a multi-line block<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup> quote:</p>
-    <blockquote>
-        <p>
-            Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec felis sed
-            quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
-        </p>
-        <p>
-            Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec felis sed
-            quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.<br>
-            Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec felis sed
-            quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
-        </p>
-    </blockquote>
-    <p>And now for two separate block quotes:</p>
-    <blockquote>
-        <p>
-            Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec felis sed
-            quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
-        </p>
-    </blockquote>
-    <blockquote>
-        <p>
-            Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec felis sed
-            quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
-        </p>
-    </blockquote>
-    <p><code>markdownlint</code> does not like that, but I do.</p>
-    <p>Oh, let’s insert a table!</p>
-    <table>
-        <thead>
-            <tr>
-                <th style="text-align:left">Column 1</th>
-                <th style="text-align:center">Column 2</th>
-                <th style="text-align:right">Column 3</th>
-                <th>Column 4</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td style="text-align:left">some value</td>
-                <td style="text-align:center">some value</td>
-                <td style="text-align:right">some value</td>
-                <td>some value</td>
-            </tr>
-            <tr>
-                <td style="text-align:left">some value</td>
-                <td style="text-align:center">some value</td>
-                <td style="text-align:right">some value</td>
-                <td>some value</td>
-            </tr>
-            <tr>
-                <td style="text-align:left">some value</td>
-                <td style="text-align:center">some value</td>
-                <td style="text-align:right">some value</td>
-                <td>some value</td>
-            </tr>
-            <tr>
-                <td style="text-align:left">some value</td>
-                <td style="text-align:center">some value</td>
-                <td style="text-align:right">some value</td>
-                <td>some value</td>
-            </tr>
-            <tr>
-                <td style="text-align:left">some value</td>
-                <td style="text-align:center">some value</td>
-                <td style="text-align:right">some value</td>
-                <td>some value</td>
-            </tr>
-        </tbody>
-    </table>
-    <h4><span id="heading-4">Heading 4</span></h4>
-    <p>
-        We’re going to try an ordered list now<sup class="footnote-ref"><a href="#fn3" id="fnref3">[3]</a></sup>. We’ll
-        nest both an ordered and unordered list inside of it. In Markdown, all the numbers are <code>1.</code>.
-    </p>
-    <ol>
-        <li>Ordered list!</li>
-        <li>Ordered list!
-            <ul>
-                <li>Nested unordered list!</li>
-                <li>Nested unordered list!</li>
-            </ul>
-        </li>
-        <li>Ordered list!
-            <ol>
-                <li>Nested ordered list!</li>
-                <li>Nested ordered list!</li>
-            </ol>
-        </li>
-        <li>Ordered list!</li>
-        <li>Ordered list!</li>
-    </ol>
-    <h5><span id="heading-5">Heading 5</span></h5>
-    <p>Here is a test image:</p>
-    <p><img src="/images/macbook-pro-13.jpg" alt="A test image" title="It's a MacBook." loading="lazy"></p>
-    <p>
-        And an image that links to something? The markdown<sup class="footnote-ref"><a href="#fn4"
-                                                                                       id="fnref4">[4]</a></sup> is sloppy, but it does work.
-    </p>
-    <p>
-        <a href="/images/macbook-pro-13.jpg">
-            <img src="/images/macbook-pro-13.jpg" alt="A test image"
-                 title="It's a MacBook." loading="lazy">
-        </a>
-    </p>
-    <p>
-        And probably some more content about that <em>test</em> image. Inline
-        <abbr title="Hypertext Markup Language">HTML</abbr> should work, too!
-    </p>
-    <h6><span id="heading-6">Heading 6</span></h6>
-    <p>
-        Let’s not actually use headings 4, 5, or 6. They don’t look that good, do they? Well, one more thing: a code
-        block!
-    </p>
-    <pre><code class="lang-cs">using System.Threading.Tasks;
+                <p>All good? I hope so. If not I need to fix something.</p>
+                <p>How about some color swatches?</p>
+                <div class="color-swatches">
+                    <div style="--swatch-color: var(--color-main-darkest);"></div>
+                    <div style="--swatch-color: var(--color-main-darker);"></div>
+                    <div style="--swatch-color: var(--color-main);"></div>
+                    <div style="--swatch-color: var(--color-main-lighter);"></div>
+                    <div style="--swatch-color: var(--color-main-lightest);"></div>
+                    <div style="--swatch-color: var(--color-alt-darkest);"></div>
+                    <div style="--swatch-color: var(--color-alt-darker);"></div>
+                    <div style="--swatch-color: var(--color-alt);"></div>
+                    <div style="--swatch-color: var(--color-alt-lighter);"></div>
+                    <div style="--swatch-color: var(--color-alt-lightest);"></div>
+                    <div style="--swatch-color: var(--color-white);"></div>
+                    <div style="--swatch-color: var(--color-gray);"></div>
+                    <div style="--swatch-color: var(--color-black);"></div>
+                    <div style="--swatch-color: var(--color-black-transparent);"></div>
+                    <div style="--swatch-color: var(--color-black-very-transparent);"></div>
+                </div>
+                <h3><span id="heading-3">Heading 3</span></h3>
+                <p>Below is a block quote. I use these as asides, mostly. Probably not what I should be doing.</p>
+                <blockquote>
+                    <p>
+                        Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec
+                        felis sed
+                        quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
+                    </p>
+                </blockquote>
+                <p>Now a multi-line block<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup> quote:</p>
+                <blockquote>
+                    <p>
+                        Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec
+                        felis sed
+                        quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
+                    </p>
+                    <p>
+                        Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec
+                        felis sed
+                        quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.<br>
+                        Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec
+                        felis sed
+                        quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
+                    </p>
+                </blockquote>
+                <p>And now for two separate block quotes:</p>
+                <blockquote>
+                    <p>
+                        Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec
+                        felis sed
+                        quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
+                    </p>
+                </blockquote>
+                <blockquote>
+                    <p>
+                        Block quote! Aenean eleifend eros nec nibh dapibus auctor. Sed varius ornare lobortis. Duis nec
+                        felis sed
+                        quam blandit tincidunt. Curabitur rutrum purus elit, id imperdiet libero mollis ac.
+                    </p>
+                </blockquote>
+                <p><code>markdownlint</code> does not like that, but I do.</p>
+                <p>Oh, let’s insert a table!</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align:left">Column 1</th>
+                            <th style="text-align:center">Column 2</th>
+                            <th style="text-align:right">Column 3</th>
+                            <th>Column 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align:left">some value</td>
+                            <td style="text-align:center">some value</td>
+                            <td style="text-align:right">some value</td>
+                            <td>some value</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left">some value</td>
+                            <td style="text-align:center">some value</td>
+                            <td style="text-align:right">some value</td>
+                            <td>some value</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left">some value</td>
+                            <td style="text-align:center">some value</td>
+                            <td style="text-align:right">some value</td>
+                            <td>some value</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left">some value</td>
+                            <td style="text-align:center">some value</td>
+                            <td style="text-align:right">some value</td>
+                            <td>some value</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left">some value</td>
+                            <td style="text-align:center">some value</td>
+                            <td style="text-align:right">some value</td>
+                            <td>some value</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h4><span id="heading-4">Heading 4</span></h4>
+                <p>
+                    We’re going to try an ordered list now<sup class="footnote-ref"><a href="#fn3"
+                                                                                       id="fnref3">[3]</a></sup>. We’ll
+                    nest both an ordered and unordered list inside of it. In Markdown, all the numbers are
+                    <code>1.</code>.
+                </p>
+                <ol>
+                    <li>Ordered list!</li>
+                    <li>Ordered list!
+                        <ul>
+                            <li>Nested unordered list!</li>
+                            <li>Nested unordered list!</li>
+                        </ul>
+                    </li>
+                    <li>Ordered list!
+                        <ol>
+                            <li>Nested ordered list!</li>
+                            <li>Nested ordered list!</li>
+                        </ol>
+                    </li>
+                    <li>Ordered list!</li>
+                    <li>Ordered list!</li>
+                </ol>
+                <h5><span id="heading-5">Heading 5</span></h5>
+                <p>Here is a test image:</p>
+                <p><img src="/images/macbook-pro-13.jpg" alt="A test image" title="It's a MacBook." loading="lazy"></p>
+                <p>
+                    And an image that links to something? The markdown<sup class="footnote-ref"><a href="#fn4"
+                                                                                                   id="fnref4">[4]</a></sup> is sloppy, but it does work.
+                </p>
+                <p>
+                    <a href="/images/macbook-pro-13.jpg">
+                        <img src="/images/macbook-pro-13.jpg" alt="A test image"
+                             title="It's a MacBook." loading="lazy">
+                    </a>
+                </p>
+                <p>
+                    And probably some more content about that <em>test</em> image. Inline
+                    <abbr title="Hypertext Markup Language">HTML</abbr> should work, too!
+                </p>
+                <h6><span id="heading-6">Heading 6</span></h6>
+                <p>
+                    Let’s not actually use headings 4, 5, or 6. They don’t look that good, do they? Well, one more
+                    thing: a code
+                    block!
+                </p>
+                <pre><code class="lang-cs">using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 
 namespace SampleCLI
@@ -226,25 +245,29 @@ namespace SampleCLI
     &#125;
 &#125;
 </code></pre>
-    <p>Oh, we can do a horizontal rule, too.</p>
-    <hr>
-    <p>I think that should cover it. Thanks.</p>
-    <hr class="footnotes-sep">
-    <section class="footnotes">
-        <ol class="footnotes-list">
-            <li id="fn1" class="footnote-item">
-                <p>Some footnote! <a href="#fnref1" class="footnote-backref">↩︎</a></p>
-            </li>
-            <li id="fn2" class="footnote-item">
-                <p>Some footnote! With <strong>formatting!</strong> <a href="#fnref2" class="footnote-backref">↩︎</a>
-                </p>
-            </li>
-            <li id="fn3" class="footnote-item">
-                <p>Some footnote! <a href="#fnref3" class="footnote-backref">↩︎</a></p>
-            </li>
-            <li id="fn4" class="footnote-item">
-                <p>Some footnote! <a href="#fnref4" class="footnote-backref">↩︎</a></p>
-            </li>
-        </ol>
-    </section>
+                <p>Oh, we can do a horizontal rule, too.</p>
+                <hr>
+                <p>I think that should cover it. Thanks.</p>
+                <hr class="footnotes-sep">
+                <section class="footnotes">
+                    <ol class="footnotes-list">
+                        <li id="fn1" class="footnote-item">
+                            <p>Some footnote! <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+                        </li>
+                        <li id="fn2" class="footnote-item">
+                            <p>Some footnote! With <strong>formatting!</strong> <a href="#fnref2"
+                                                                                       class="footnote-backref">↩︎</a>
+                            </p>
+                        </li>
+                        <li id="fn3" class="footnote-item">
+                            <p>Some footnote! <a href="#fnref3" class="footnote-backref">↩︎</a></p>
+                        </li>
+                        <li id="fn4" class="footnote-item">
+                            <p>Some footnote! <a href="#fnref4" class="footnote-backref">↩︎</a></p>
+                        </li>
+                    </ol>
+                </section>
+            </div>
+        </div>
+    </article>
 </div>

@@ -33,12 +33,10 @@
     private double AvgPostsPerTag
         => Data.Posts.SelectMany(p => p.Tags ?? Array.Empty<string>()).GroupBy(t => t).Average(g => g.Count());
 
-    private (string Tag, int Count) MostUsedTag
-        => Data.Posts
-            .SelectMany(p => p.Tags ?? Array.Empty<string>())
-            .GroupBy(t => t)
-            .OrderByDescending(g => g.Count())
-            .Select(g => (Tag: g.Key, Count: g.Count()))
+    private BlogPostGroups.Tag MostUsedTag
+        => Data.Posts.Tags
+            .OrderByDescending(tag => tag.Count)
+            .ThenBy(tag => tag.Text)
             .First();
 
     private List<(int Year, int Count)> PostsByYear
@@ -115,7 +113,8 @@
             segment = segment[11..];
         }
 
-        var slug = BevelSlug.Slugify(segment);
+        // Normalize with the same rules post slugs are made with, so slugs that keep non-ASCII characters still match.
+        var slug = new MoscardinoNetBevel.Data.Processors.TitleSlugProcessor().Process(segment);
         return Data.Posts.FirstOrDefault(p => p.Slug == slug);
     }
 }
@@ -126,7 +125,8 @@
 
     <title>Stats — @Data.Site.Title</title>
     <CanonicalLink Url="@(Links.To<StatsPage>())" />
-    <OpenGraphTags Title="Stats" Url="@(Links.To<StatsPage>())" Description="Statistics about the posts on this site." />
+    <OpenGraphTags Title="Stats" Url="@(Links.To<StatsPage>())"
+                   Description="Statistics about the posts on this site." />
 </SectionContent>
 
 <SectionContent SectionName="postjs">
@@ -206,8 +206,8 @@
                 </li>
                 <li>
                     <strong>Most Used Tag</strong>:
-                    <a href="#">
-                        @MostUsedTag.Tag
+                    <a href="@(Links.To(MostUsedTag))">
+                        @MostUsedTag.Text
                     </a>
                     (<span class="u-mono">@MostUsedTag.Count</span> posts)
                 </li>
@@ -286,7 +286,9 @@
             <ul>
                 <li>
                     <strong>Total Links</strong>:
-                    @LinkCount
+                    <span class="u-mono">
+                        @LinkCount
+                    </span>
 
                     <ul>
                         <li>

@@ -3,8 +3,6 @@ using MoscardinoNetBevel.Data.Processors;
 
 namespace MoscardinoNetBevel.Data.Posts;
 
-// Each Markdown file under Data/Posts is one post. The slug is the kebab-cased title (see TitleSlug); the front matter
-// supplies the other fields.
 [DataSource("Posts", "./**/*.md", OrderBy = "Date desc, Title")]
 public sealed record BlogPost : IDatedRoute
 {

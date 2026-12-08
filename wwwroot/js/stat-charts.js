@@ -1,4 +1,4 @@
-import { lineChart, barChart } from 'https://cdn.jsdelivr.net/npm/chartist@2/dist/index.min.js';
+import { lineChart, barChart } from './chartist.js';
 
 (function () {
   const chart = document.getElementById('StatsChart-Years');
@@ -8,7 +8,7 @@ import { lineChart, barChart } from 'https://cdn.jsdelivr.net/npm/chartist@2/dis
   const stats = JSON.parse(chart.dataset.stats);
 
   const data = {
-    labels: stats.map(x => x.value),
+    labels: stats.map(x => x.year),
     series: [stats.map(x => x.count)]
   };
 
@@ -28,7 +28,7 @@ import { lineChart, barChart } from 'https://cdn.jsdelivr.net/npm/chartist@2/dis
   const stats = JSON.parse(chart.dataset.stats);
 
   const data = {
-    labels: stats.map(x => x.value),
+    labels: stats.map(x => x.month.substring(0, 3)),
     series: [stats.map(x => x.count)]
   };
 

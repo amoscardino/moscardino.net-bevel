@@ -33,6 +33,8 @@ public static partial class SyndicationBuilder
                 new XAttribute("rel", "self"),
                 new XAttribute("type", "application/rss+xml")),
             new XElement("description", site.Description),
+            new XElement("language", "en-us"),
+            new XElement("copyright", $"© {DateTime.UtcNow.Year} {site.Author}"),
             items.Count > 0 ? new XElement("pubDate", Rfc822(site, items[0].Date)) : null,
             items.Select(post => BuildItem(site, posts, post, links, markdown, baseUrl)));
 
@@ -67,6 +69,7 @@ public static partial class SyndicationBuilder
             new XElement("guid", new XAttribute("isPermaLink", "true"), url),
             new XElement("pubDate", Rfc822(site, post.Date)),
             new XElement("description", description),
+            new XElement("author", site.Author),
             new XElement(Content + "encoded", new XCData(FeedHtml(post, markdown, baseUrl))),
             (post.Tags ?? []).Select(tag =>
             {
