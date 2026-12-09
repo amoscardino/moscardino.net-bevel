@@ -12,11 +12,16 @@
             ·
             <a href="@("https://hachyderm.io/@amoscardino")" rel="me" class="footer__link" target="_blank">Mastodon</a>
             ···
-            <a href="@Links.Asset("/rss.xml")" class="footer__link">RSS</a>
-            ·
             <a href="@(Links.To<TagsPage>())" class="footer__link">Tags</a>
             ·
             <a href="@(Links.To<StatsPage>())" class="footer__link">Stats</a>
+            ···
+            Feed:
+            <a href="@Links.Asset("/rss.xml")" class="footer__link">RSS</a>
+            /
+            <a href="@Links.Asset("/atom.xml")" class="footer__link">Atom</a>
+            /
+            <a href="@Links.Asset("/feed.json")" class="footer__link">JSON</a>
         </p>
 
         <p>© @DateTime.Now.Year @Data.Site.Author · Site Version @Data.Build.Version (@Data.Build.Git.ShortHash)</p>
