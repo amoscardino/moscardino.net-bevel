@@ -74,9 +74,9 @@
     private List<(string Domain, int Count)> LinkedDomains
         => Data.Posts
             .SelectMany(p => p.ExternalLinks)
-            .GroupBy(l => new Uri(l).Host)
+            .GroupBy(l => new Uri(l).Host.Replace("www.", ""))
             .Where(g => g.Key != "unsplash.com")
-            .Select(g => (Domain: g.Key.Replace("www.", ""), Count: g.Count()))
+            .Select(g => (Domain: g.Key, Count: g.Count()))
             .OrderByDescending(g => g.Count)
             .Take(5)
             .ToList();
@@ -120,7 +120,7 @@
 }
 
 <SectionContent SectionName="head">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chartist@2/dist/index.min.css" />
+    <link rel="stylesheet" href="@Links.Asset("/css/chartist.css")" />
     <link rel="stylesheet" href="@Links.Asset("/css/stat-charts.css")" />
 
     <title>Stats — @Data.Site.Title</title>

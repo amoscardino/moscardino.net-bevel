@@ -6,7 +6,7 @@ image: images/surface-book.jpg
 tags: [Windows]
 ---
 
-I do like Windows, overall. I may have had [some issues with Windows](/2020/05/surface-book-retrospective#what-i-wont-miss) in the past but it really is a great OS for pretty much any person. Last week, [Microsoft announced Windows 11](https://www.theverge.com/2021/6/24/22546791/microsoft-windows-11-announcement-features-updates), a "brand new" version of Windows coming out this fall. It's also available to try out using the Windows Insider Dev channel.
+I do like Windows, overall. I may have had [some issues with Windows](/2020/05/surface-book-retrospective/#what-i-wont-miss) in the past but it really is a great OS for pretty much any person. Last week, [Microsoft announced Windows 11](https://www.theverge.com/2021/6/24/22546791/microsoft-windows-11-announcement-features-updates), a "brand new" version of Windows coming out this fall. It's also available to try out using the Windows Insider Dev channel.
 
 Naturally, I spun up a new Windows 10 VM (Parallels for Mac makes this a ridiculously fast process), enrolled in the Insiders program, and updated the VM to Windows 11. Lots has already been written about Windows 11 so I don't need to run down the major features, but I do want to give some passing thoughts after clicking around for a while:
 

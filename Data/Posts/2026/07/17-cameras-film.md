@@ -50,7 +50,7 @@ The Konica is fun to shoot with. It's less about dialing in the settings and mor
 
 Shooting is all well and good, but after that is annoying.
 
-I have not had the time or motivation to develop film myself[^fn3], so I've been using Midwest Photo to develop and scan my rolls. They're fairly priced and the results are fine. But development and scanning many rolls starts to add up, so I've been trying to take on some of the process and scan the negatives myself. After all, I have a [mirrorless camera](2026/07/cameras-part-1-digital/) and a macro lens, how hard can it be?
+I have not had the time or motivation to develop film myself[^fn3], so I've been using Midwest Photo to develop and scan my rolls. They're fairly priced and the results are fine. But development and scanning many rolls starts to add up, so I've been trying to take on some of the process and scan the negatives myself. After all, I have a [mirrorless camera](/2026/07/cameras-part-1/) and a macro lens, how hard can it be?
 
 Well, depending on what I'm scanning, kind of hard, actually.
 

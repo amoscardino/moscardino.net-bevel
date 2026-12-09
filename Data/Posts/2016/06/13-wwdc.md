@@ -31,4 +31,4 @@ Am I old? I don't get the new messaging things. I'm sure that youths will love t
 
 ### Hardware
 
-\*crickets\* I guess [buying a surface](/2016/05/surface-pro-4) was well-timed.
+\*crickets\* I guess [buying a surface](/2016/05/surface-pro-4/) was well-timed.

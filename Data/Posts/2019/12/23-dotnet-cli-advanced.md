@@ -4,7 +4,7 @@ date: 2019-12-23
 tags: [.NET, Development]
 ---
 
-In [my last post](/2019/12/making-a-cli-with-net-core), I hinted as some more advanced usage of the [CommandLineUtils](https://natemcmaster.github.io/CommandLineUtils) library. In this post I want to show you how to set up sub-commands, which can make a big CLI much easier to manage and a lot easier to use.
+In [my last post](/2019/12/making-a-cli-with-net-core/), I hinted as some more advanced usage of the [CommandLineUtils](https://natemcmaster.github.io/CommandLineUtils) library. In this post I want to show you how to set up sub-commands, which can make a big CLI much easier to manage and a lot easier to use.
 
 I'm going to use my previous `sample-cli` project from last time and expand it a bit. The previous version was basically `echo` with an option to upper-case the text. In this one, we'll keep the same concept, but break the casing into sub-commands. Here's what we're going for:
 

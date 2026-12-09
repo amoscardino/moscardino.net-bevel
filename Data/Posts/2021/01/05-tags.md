@@ -31,7 +31,7 @@ image: /images/organize.jpg
 tags: [Hexo, Blog, Tags]
 ```
 
-And since the beginning, each post has had appropriate tags assigned to it. They've only really been used to populate some meta tags and in [my own search results](/2020/01/adding-search-to-the-blog). About a week ago, I started showing the tags at the bottom of each post. Not only that, but you can find a link in the footer to browse all tags and view posts by tag.
+And since the beginning, each post has had appropriate tags assigned to it. They've only really been used to populate some meta tags and in [my own search results](/2020/01/adding-search-to-the-blog/). About a week ago, I started showing the tags at the bottom of each post. Not only that, but you can find a link in the footer to browse all tags and view posts by tag.
 
 The changes were simple, really, since Hexo does pretty much all of the work. Adding `tag_dir: tags` to my `_config.yml` file ensures that all tag pages live under `/tags`. This part gets added to my post layout file:
 

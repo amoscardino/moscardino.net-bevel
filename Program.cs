@@ -2,6 +2,7 @@ using System.Text.Json;
 using Bevel.Markdown;
 using MoscardinoNetBevel;
 using MoscardinoNetBevel.Data;
+using MoscardinoNetBevel.Data.Posts;
 using MoscardinoNetBevel.Pages;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +12,9 @@ builder.AddBevel(options =>
     options.OutputStyle = BevelOutputStyle.DirectoryIndex;
     options.OutputPath = "dist";
     options.CleanOutputDirectory = true;
-    options.TrailingSlash = BevelTrailingSlash.Never;
+    options.TrailingSlash = BevelTrailingSlash.Always;
+    // Public origin: canonical/Open Graph URLs (ISiteLinks.AbsoluteUrl), the RSS feed and the sitemap.
+    options.SiteUrl = "https://moscardino.net";
 });
 
 // Markdown rendering (Markdig with advanced extensions) for the <MarkdownContent> component.
@@ -38,7 +41,7 @@ app.MapStatic<TagsPage>("/tags");
 app.MapStatic<TagPage>("/tags/{Slug}", (ISiteData data) => data.Posts.Tags);
 
 app.MapStatic<SearchPage>("/search");
-app.MapStatic<StyleTestPage>("/style-test");
+app.MapStatic<StyleTestPage>("/style-test").ExcludeFromSitemap();
 app.MapStatic<StatsPage>("/stats");
 app.MapStatic<PrivacyPage>("/privacy");
 
@@ -53,9 +56,10 @@ app.MapStatic(
     (ISiteData data, ISiteLinks links) => BevelResults.Json(SearchIndexBuilder.Build(data.Posts, links), JsonSerializerOptions.Web)
 );
 
-app.MapStatic(
-    "/sitemap.xml",
-    async (ISiteData data, ISiteLinks links, BevelEndpointRegistry reg, IServiceProvider sp) => BevelResults.Xml(SyndicationBuilder.BuildSitemap(data.Site.BaseUrl, links, await reg.GetRoutesAsync(sp)))
-);
+// Every exported HTML page except /404.html and routes marked ExcludeFromSitemap(), with URLs shaped like ISiteLinks
+// links (so they follow TrailingSlash). Posts get their date as lastmod.
+app.MapSitemap(lastModified: item => item is BlogPost post
+    ? new DateTimeOffset(post.Date.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero)
+    : null);
 
 app.Run();

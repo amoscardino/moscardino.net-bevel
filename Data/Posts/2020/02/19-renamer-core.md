@@ -16,7 +16,7 @@ There are other tools that can help with this, but I didn't like them so I wrote
 
 This is actually the second time I've written this tool. The first was written in [TypeScript](https://www.typescriptlang.org/) and was a CLI using [node](https://nodejs.org/en/). It was fine, but I wanted to try doing the same thing in [.NET Core](https://dotnet.microsoft.com/), hence Renamer **Core**.
 
-> The current version, 2.2.0, uses [semantic versioning](https://semver.org/). Version 1.X didn't use the [CommandLineUtils](https://natemcmaster.github.io/CommandLineUtils/) library [I like so much](/2019/12/making-a-cli-with-net-core) so the major version was bumped when I completely changed how the project was structured and how the renamers were called from the command line.
+> The current version, 2.2.0, uses [semantic versioning](https://semver.org/). Version 1.X didn't use the [CommandLineUtils](https://natemcmaster.github.io/CommandLineUtils/) library [I like so much](/2019/12/making-a-cli-with-net-core/) so the major version was bumped when I completely changed how the project was structured and how the renamers were called from the command line.
 
 Renamer Core contains two tools which I call renamers: one for movie files and one for TV show episode files. Both renamers can be pointed at any directory and can output to any directory. And because it's a [.NET Global Tool](https://docs.microsoft.com/en-us/dotnet/core/tools/global-tools), it can be run from any directory.
 

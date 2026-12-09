@@ -6,7 +6,7 @@ image: /images/plex-audiobooks.png
 tags: [Plex]
 ---
 
-In a couple of weeks I'll be driving to Montreal with my dad for the Canadian Grand Prix. We're excited for this, [for various reasons](/2017/03/f1-in-2017). We have made this trip a few times now (2014 and 2015), and we're used to the long drive which is about 12 hours from Columbus. To pass the time, we listen to various podcasts and audiobooks. In the past, I have been pretty terrible about managing my audiobooks. I decided to try and fix that this week, using [Plex](https://plex.tv/) of course.
+In a couple of weeks I'll be driving to Montreal with my dad for the Canadian Grand Prix. We're excited for this, [for various reasons](/2017/03/f1-in-2017/). We have made this trip a few times now (2014 and 2015), and we're used to the long drive which is about 12 hours from Columbus. To pass the time, we listen to various podcasts and audiobooks. In the past, I have been pretty terrible about managing my audiobooks. I decided to try and fix that this week, using [Plex](https://plex.tv/) of course.
 
 ## Pre-Plex Cleanup
 

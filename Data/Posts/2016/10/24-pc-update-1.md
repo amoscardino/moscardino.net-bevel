@@ -5,7 +5,7 @@ description: What I have and what I need.
 tags: [Games, PC Build]
 ---
 
-My new PC build, [The Heart of Gold](/2016/10/building-the-heart-of-gold), is coming along nicely. Here's what I have so far:
+My new PC build, [The Heart of Gold](/2016/10/building-the-heart-of-gold/), is coming along nicely. Here's what I have so far:
 
 ### Processor
 

@@ -9,8 +9,8 @@
 <meta property="og:type" content="@Type" />
 <meta property="og:title" content="@Title" />
 <meta property="og:description" content="@DescriptionOrDefault" />
-<meta property="og:url" content="@Data.Site.AbsoluteUrl(Url)" />
-<meta property="og:image" content="@Data.Site.AbsoluteUrl(Links.Asset(ImageOrDefault))" />
+<meta property="og:url" content="@Links.AbsoluteUrl(Url)" />
+<meta property="og:image" content="@Links.AbsoluteUrl(Links.Asset(ImageOrDefault))" />
 <meta name="twitter:card" content="@(HasImage ? "summary_large_image" : "summary")" />
 
 @if (Type == "article")

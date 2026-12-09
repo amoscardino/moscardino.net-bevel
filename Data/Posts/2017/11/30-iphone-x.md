@@ -21,7 +21,7 @@ I always loved WebOS, at least in theory. It looked amazing and I love that iOS 
 
 ## Like: Face ID
 
-I love Windows Hello on my [Surface](/2016/05/surface-pro-4). It's fast and I almost never think about it. I almost never see the lock screen in Windows. Face ID's recognition seems to be just as good and just as fast.
+I love Windows Hello on my [Surface](/2016/05/surface-pro-4/). It's fast and I almost never think about it. I almost never see the lock screen in Windows. Face ID's recognition seems to be just as good and just as fast.
 
 ## Like: Switching Between Apps
 

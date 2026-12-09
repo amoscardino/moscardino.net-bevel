@@ -8,7 +8,7 @@ tags: [Surface, Windows]
 
 ## Cleaning House
 
-It's spring and for some reason, that means I should clean things. I'm not really sure of why that is, but I decided to give it a try this year and wiped my [Surface](/2016/05/surface-pro-4). I've wiped computers before, both intentionally and not, but not usually my main machine. Using macOS, wiping and re-installing can be a bit of a pain. Windows 10 makes this surprisingly easy: [there's a button for it in settings](https://www.microsoft.com/surface/en-us/support/warranty-service-and-recovery/restore-or-reset-surface?os=windows-10&=undefined#resetW10).
+It's spring and for some reason, that means I should clean things. I'm not really sure of why that is, but I decided to give it a try this year and wiped my [Surface](/2016/05/surface-pro-4/). I've wiped computers before, both intentionally and not, but not usually my main machine. Using macOS, wiping and re-installing can be a bit of a pain. Windows 10 makes this surprisingly easy: [there's a button for it in settings](https://www.microsoft.com/surface/en-us/support/warranty-service-and-recovery/restore-or-reset-surface?os=windows-10&=undefined#resetW10).
 
 Click a few buttons, wait a little while, then start setting up what is essentially a new machine. I managed to get it done in about a few hours. Most of that time was spent finding and installing all the software I need.
 

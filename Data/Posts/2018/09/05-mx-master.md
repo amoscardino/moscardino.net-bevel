@@ -14,7 +14,7 @@ Enter the [Logitech MX Master 2S](https://www.logitech.com/en-us/product/mx-mast
 
 I've had it for a few days now and thought I might as well post some thoughts and observations.
 
-* It's very well made. I've honestly come to expect a lot from Logitech hardware. The MX Ergo is very solid, too. The M570 felt flimsy, but was really a brick. I've had some wireless keyboards that have seemed pretty cheap, but that's because they really were. Pro tip: [don't go cheap with inputs](/2017/12/inputs).
+* It's very well made. I've honestly come to expect a lot from Logitech hardware. The MX Ergo is very solid, too. The M570 felt flimsy, but was really a brick. I've had some wireless keyboards that have seemed pretty cheap, but that's because they really were. Pro tip: [don't go cheap with inputs](/2017/12/inputs/).
 * It's reasonably comfortable to use. I would like it to be a bit bigger, but it's very light and easy to move around. The MX Ergo have me a place to put my whole hand, while I'm still not sure where to place my pinky on the MX Master.
 * Flywheel scrolling is awesome. It's not actually the most useful thing, to be honest, but it's just _so_ satisfying. You can switch between normal (ratcheted) scrolling for flywheel with the press of a button. Even better is to enable SmartShift (which is on by default, and I stupidly disabled right away) which will leave normal scrolling on until you flick the wheel quickly. Having the software determine when to release the wheel does actually make it more useful.
 * The buttons are a mixed bag:

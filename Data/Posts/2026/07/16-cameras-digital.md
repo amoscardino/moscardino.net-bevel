@@ -6,7 +6,7 @@ image: /images/m50.webp
 tags: [Photography]
 ---
 
-I mentioned in a post from a couple of years ago that I had [gotten into photography](/2025/01/catch-up#photography). I feel like I should probably write more about that. So this will be the first of two posts about my cameras and photography. This one will focus on the digital side, the next on film.
+I mentioned in a post from a couple of years ago that I had [gotten into photography](/2025/01/catch-up/#photography). I feel like I should probably write more about that. So this will be the first of two posts about my cameras and photography. This one will focus on the digital side, the next on film.
 
 ## Why?
 

@@ -5,7 +5,7 @@ description: Thoughts and opinions on getting a Surface Pro 4, a few months late
 tags: [Laptops, Surface, Windows]
 ---
 
-A few months ago, I did something strange and bought a [Surface Pro 4](/2016/05/surface-pro-4). Having owned multiple MacBooks, jumping ship to a Surface was weird. Seeing as Apple doesn't seem to want to commit any resources to the Mac (hardware or software) anymore, and seeing how Microsoft is innovating and working on Windows 10 and the Surface family, it was pretty easy to see where to go.
+A few months ago, I did something strange and bought a [Surface Pro 4](/2016/05/surface-pro-4/). Having owned multiple MacBooks, jumping ship to a Surface was weird. Seeing as Apple doesn't seem to want to commit any resources to the Mac (hardware or software) anymore, and seeing how Microsoft is innovating and working on Windows 10 and the Surface family, it was pretty easy to see where to go.
 
 My initial impressions of the Surface still hold true. It's a wonderful machine. It's well built and crafted with an amazing attention to detail. Plus, unlike Apple, Microsoft is constantly working on it. They get feedback, they use it in new updates. It's pretty amazing how a simple update can make the Surface feel new again.
 

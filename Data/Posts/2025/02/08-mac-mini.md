@@ -11,7 +11,7 @@ That's pretty much my thoughts on this Mac Mini. It's just so fucking quick at e
 
 I know it's been said over and over that Apple Silicon Macs are amazing. They're fast and yet run cool and quiet. Well, it's all very true. The CPU temp rarely goes over 60°C, and even then only for moments and not long enough for the fan to ramp up. It mostly hangs out around 40°C and draws under 5W. Even when trying to push it (running VMs, building iOS apps, etc), it only briefly hits ~60W and the temps barely move.
 
-> Here's a quick and very telling example. Opening a work project in Xcode and building the app (cleaning first, so a full build): on my [Intel MacBook Pro](/2025/01/macbook-pro-retrospective), it takes about 1 min 15 sec. On the Mac Mini, it takes ~10 seconds. Incredible.
+> Here's a quick and very telling example. Opening a work project in Xcode and building the app (cleaning first, so a full build): on my [Intel MacBook Pro](/2025/01/macbook-pro-retrospective/), it takes about 1 min 15 sec. On the Mac Mini, it takes ~10 seconds. Incredible.
 
 Windows 11 on ARM is also quite amazing. I run Windows in a Parallels VM for whatever work projects require full Visual Studio. It works fine on my MacBook Pro but is just unreal on the Mac Mini. Everything feels faster and more responsive, and the fan doesn't budge from it's base speed when opening or running projects.
 

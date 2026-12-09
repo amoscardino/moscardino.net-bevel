@@ -31,4 +31,4 @@ I built a blog. It's simple, it's not perfect, it's rough in some places, but it
 
 ## Update: Hexo
 
-I've given up on this idea and am [trying something new](/2016/06/hexo).
+I've given up on this idea and am [trying something new](/2016/06/hexo/).

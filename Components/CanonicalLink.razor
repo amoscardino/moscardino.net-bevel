@@ -1,7 +1,7 @@
-@inject ISiteData Data
+@inject ISiteLinks Links
 
 @* Goes inside a page's "head" section. *@
-<link rel="canonical" href="@Data.Site.AbsoluteUrl(Url)" />
+<link rel="canonical" href="@Links.AbsoluteUrl(Url)" />
 
 @code {
     /// <summary>

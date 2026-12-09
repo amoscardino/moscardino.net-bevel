@@ -73,4 +73,4 @@ The best part of this is that vinyl-ftp can determine which files have changed a
 
 I've now automated the most annoying parts of my blogging process. There's clearly more to do, but it is a great start and a fun little exploration into new (for me) Gulp plugins.
 
-> **Update**: I don't use either of these anymore. I rewrote this whole blog using [Hexo](https://hexo.io). [Read about that here](/2016/06/hexo).
+> **Update**: I don't use either of these anymore. I rewrote this whole blog using [Hexo](https://hexo.io). [Read about that here](/2016/06/hexo/).

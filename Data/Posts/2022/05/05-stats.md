@@ -6,7 +6,7 @@ date: 2022-05-05
 tags: [Blog, Hexo, Development]
 ---
 
-I'd like to briefly draw your attention to a new page on my site: [the stats page!](/stats)
+I'd like to briefly draw your attention to a new page on my site: [the stats page!](/stats/)
 
 This is a new thing I've added simply to see if I can. It's done using a Hexo generator which compiles all of the stats about the site then passes them into a template to be nicely rendered. Hexo generators essentially can render anything to a file (mostly JSON, which is how the Lunr stuff works), but can also render a template. It's all done at build-time, too.
 

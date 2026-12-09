@@ -6,7 +6,7 @@ image: /images/heart-of-gold.jpg
 tags: [Games, PC Build]
 ---
 
-Over the long weekend(s), I bought the last part to complete my gaming PC, [Heart of Gold](/2016/10/building-the-heart-of-gold): The GPU.
+Over the long weekend(s), I bought the last part to complete my gaming PC, [Heart of Gold](/2016/10/building-the-heart-of-gold/): The GPU.
 
 ### GPU
 

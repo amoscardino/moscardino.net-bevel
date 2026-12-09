@@ -12,11 +12,11 @@ I finally traded in my beloved [iPhone 13 mini](/2021/09/iphone-13-mini/). I've 
 
 I considered a Pro, but it's a $300 price jump that brings with it an extra camera and a larger battery. Considering the battery upgrade from the 13 mini would be massive to any new phone, it was really just the camera as a meaningful boost. And that just wasn't worth $300 to me.
 
-So far I like it. The bigger screen is nicer (and 120 Hz is amazing), even if it makes the phone kind of awkward to hold. I will miss the size of the mini the most. The camera is very nice, too, and I find myself using the 2x mode a lot. I know the quality isn't _perfect_, but it seems as good as my mini, and anyway I have a [proper camera](/2025/01/catch-up#photography) for when I really care about quality.
+So far I like it. The bigger screen is nicer (and 120 Hz is amazing), even if it makes the phone kind of awkward to hold. I will miss the size of the mini the most. The camera is very nice, too, and I find myself using the 2x mode a lot. I know the quality isn't _perfect_, but it seems as good as my mini, and anyway I have a [proper camera](/2025/01/catch-up/#photography) for when I really care about quality.
 
 ## Protoarc EM01
 
-Sadly, my [Logitech MX Ergo](/2017/12/inputs#trackball-logitech-mx-ergo) started acting wonky. In the last month, the left button switch seems to sometimes let go and re-engage during a drag, causing all sorts of chaos. Logitech recently bumped all of their prices up (fucking tariffs) so a new one costs $120.
+Sadly, my [Logitech MX Ergo](/2017/12/inputs/#trackball-logitech-mx-ergo) started acting wonky. In the last month, the left button switch seems to sometimes let go and re-engage during a drag, causing all sorts of chaos. Logitech recently bumped all of their prices up (fucking tariffs) so a new one costs $120.
 
 For something I use every day, I would spend that, but it would suck to pay more for basically the same thing that I bought _7 years ago_. So I looked for alternatives and came up with the [Protoarc EM01](https://www.protoarc.com/collections/all-products/products/em01-nl-trackball-mouse?variant=41547091574873).
 

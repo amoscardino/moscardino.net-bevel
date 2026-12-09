@@ -25,6 +25,6 @@ I'm not sure what I'd like to see in a new Watch. I don't actually have one, tho
 
 Something. Anything. Even just a spec bump. Just to get away from [this](http://all-about-apple.com/wp-content/uploads/2016/08/macrumors-buyers-guide.png).
 
-Seeing as [I'm not getting a Mac anytime soon](/2016/08/surface-pro-4-retrospective), I would really like to see some new ideas from Apple on this front. Macs are solid and stable, so I think now would be a good time to try something new. I'm not sure if the supposed touch-function-key-row thing is going to happen, but it would at least be a sign that Apple actually cares to try new things with the Mac.
+Seeing as [I'm not getting a Mac anytime soon](/2016/08/surface-pro-4-retrospective/), I would really like to see some new ideas from Apple on this front. Macs are solid and stable, so I think now would be a good time to try something new. I'm not sure if the supposed touch-function-key-row thing is going to happen, but it would at least be a sign that Apple actually cares to try new things with the Mac.
 
 We'll see next week what happens and what gets announced. I'll probably write up something about it.

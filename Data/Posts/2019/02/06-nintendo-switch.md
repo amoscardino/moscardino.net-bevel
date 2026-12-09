@@ -40,7 +40,7 @@ To put it simply, it's a fun game that is insanely well made. It doesn't seem li
 
 ### _Katamari Damacy Reroll_
 
-I've written about [my love for _Katamari Damacy_ before](/2016/08/favorite-video-games#katamari-damacy) and when the chance came to get an HD remake, I was onboard. The game is just as fun and weird as I remember it. At $30, it's actually more expensive than the original, but still well worth it.
+I've written about [my love for _Katamari Damacy_ before](/2016/08/favorite-video-games/#katamari-damacy) and when the chance came to get an HD remake, I was onboard. The game is just as fun and weird as I remember it. At $30, it's actually more expensive than the original, but still well worth it.
 
 ### _Wargroove_
 

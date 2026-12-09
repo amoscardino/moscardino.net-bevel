@@ -5,7 +5,7 @@ image: /images/books.webp
 tags: [Books]
 ---
 
-I mentioned back in January that I've [been reading more](/2025/01/catch-up#reading). So far I've read around 23 books this year. I'm not sure if that's a big or small number. It feels small to me, but that's because I have a kid who doesn't let me read (or do anything quiet) for more than a few minutes at a time. Either way, I feel bad about not posting anything here in almost six months, so here's some good books I've read since January:
+I mentioned back in January that I've [been reading more](/2025/01/catch-up/#reading). So far I've read around 23 books this year. I'm not sure if that's a big or small number. It feels small to me, but that's because I have a kid who doesn't let me read (or do anything quiet) for more than a few minutes at a time. Either way, I feel bad about not posting anything here in almost six months, so here's some good books I've read since January:
 
 ## The Cuckoo's Egg
 

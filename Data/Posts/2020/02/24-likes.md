@@ -8,7 +8,7 @@ tags: [Hexo, Blog, Development]
 
 I recently saw a [tweet from Dave Rupert](https://twitter.com/davatron5000/status/1228497094308179968?s=20) about how Feedbin will give you a URL to a public RSS feed made up of articles that you've starred through Feedbin. He made a page on his site that parses that feed and shows them as normal links. I then found [another post](https://www.robinrendle.com/notes/rss-favorites.html) that gives a little more detail as to how to actually set it up.
 
-Naturally, I had to try it for myself. After all, I recently integrated [search into the site](/2020/01/adding-search-to-the-blog) without any server-side nonsense. RSS parsing in the browser? Yes, please!
+Naturally, I had to try it for myself. After all, I recently integrated [search into the site](/2020/01/adding-search-to-the-blog/) without any server-side nonsense. RSS parsing in the browser? Yes, please!
 
 ## Feedbin
 

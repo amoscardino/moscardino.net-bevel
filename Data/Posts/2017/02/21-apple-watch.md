@@ -38,7 +38,7 @@ Because the differences are actually pretty minor (unless you are a workout nut,
 
 ### Using It
 
-Here’s all you need to know about the watch: it is a watch, not an iPhone. It may have apps, but you’ll probably be happier ignoring them. The watch is good at being a watch but with the added bonus of notifications. I like being able to scan an incoming email or message without having to get my ([rather large](/2016/10/the-iphone-7-plus)) phone out. I also love being able to dictate a quick reply to a message.
+Here’s all you need to know about the watch: it is a watch, not an iPhone. It may have apps, but you’ll probably be happier ignoring them. The watch is good at being a watch but with the added bonus of notifications. I like being able to scan an incoming email or message without having to get my ([rather large](/2016/10/the-iphone-7-plus/)) phone out. I also love being able to dictate a quick reply to a message.
 
 I also love the detail that has clearly gone into many of the animations. The app launcher may be crap, but the transition from the launcher to the clock is different and unique for each watch face. My favorite is the solar face where the "app" icon morphs into the sun on the watch face. These are the touches we love Apple for and I wish they would spread more into iOS and the Mac.
 

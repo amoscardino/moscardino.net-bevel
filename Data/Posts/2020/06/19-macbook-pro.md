@@ -5,7 +5,7 @@ image: /images/macbook-pro-13.jpg
 tags: [Laptops, Mac, MacBook]
 ---
 
-When I got my [Surface Book](/2018/04/surface-book-2) a couple of years ago, I described my perfect laptop as this:
+When I got my [Surface Book](/2018/04/surface-book-2/) a couple of years ago, I described my perfect laptop as this:
 
 * 13 inch screen
 * Powerful processor
