@@ -9,13 +9,16 @@ namespace MoscardinoNetBevel.Data.Processors;
 // become separators: "Synology DS918+" is "synology-ds918" and "The CSS Files – Variables" keeps its en dash.
 public sealed class TitleSlugProcessor : IProcessor<string, string>
 {
-    public string Process(string title)
+    public string Process(string title) => Slugify(title, lowercase: true);
+
+    public string Slugify(string title, bool lowercase)
     {
         var slug = StripDiacritics(title);
         slug = ControlChars.Replace(slug, "");
         slug = SpecialChars.Replace(slug, "-");
         slug = RepeatedSeparators.Replace(slug, "-");
-        return slug.Trim('-').ToLowerInvariant();
+        slug = slug.Trim('-');
+        return lowercase ? slug.ToLowerInvariant() : slug;
     }
 
     private static string StripDiacritics(string value)

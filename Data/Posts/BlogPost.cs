@@ -16,7 +16,7 @@ public sealed record BlogPost : IDatedRoute
     public string? Description { get; init; }
     public string? Image { get; init; }
 
-    [GroupBy("Tags")]
+    [GroupBy<TagGrouper>("Tags")]
     public string[]? Tags { get; init; }
 
     public string RawMarkdown { get; init; } = string.Empty;
