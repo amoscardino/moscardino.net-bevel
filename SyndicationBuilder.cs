@@ -11,7 +11,6 @@ namespace MoscardinoNetBevel;
 public static partial class SyndicationBuilder
 {
     private const int FeedItemLimit = 10;
-    private const int DescriptionMaxLength = 200;
     private const string TocMarker = "<!-- toc -->";
 
     private static readonly XNamespace Atom = "http://www.w3.org/2005/Atom";
@@ -53,17 +52,12 @@ public static partial class SyndicationBuilder
     {
         var url = links.AbsoluteUrl(links.To(post));
 
-        // Posts without a front matter description fall back to a plain-text excerpt of the first paragraph.
-        var description = string.IsNullOrWhiteSpace(post.Description)
-            ? markdown.Excerpt(post.RawMarkdown, DescriptionMaxLength)
-            : post.Description;
-
         return new XElement("item",
             new XElement("title", post.Title),
             new XElement("link", url),
             new XElement("guid", new XAttribute("isPermaLink", "true"), url),
             new XElement("pubDate", Rfc822(site, post.Date)),
-            new XElement("description", description),
+            new XElement("description", post.Summary),
             new XElement("author", $"{site.AuthorEmail} ({site.Author})"),
             new XElement(Content + "encoded", new XCData(FeedHtml(post, links, markdown))),
             (post.Tags ?? []).Select(tag =>

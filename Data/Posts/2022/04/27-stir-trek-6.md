@@ -12,7 +12,7 @@ This time I rewrote my Stir Trek app. Well, _wrote_ is more appropriate. Nothing
 
 ## Stir Trek
 
-In case you missed any of my earlier posts, Stir Trek is a one-day conference focused on developers in Columbus, OH. The sessions are always fun and it ~always~ _usually_ ends with a screening of the latest Marvel movie.
+In case you missed any of my earlier posts, Stir Trek is a one-day conference focused on developers in Columbus, OH. The sessions are always fun and it ~~always~~ _usually_ ends with a screening of the latest Marvel movie.
 
 2020 was ...weird... so Stir Trek didn't happen. 2021 ended up being an online-only affair (which was still great, just different). For 2022, it's back in full force, movie and all.
 

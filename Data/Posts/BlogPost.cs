@@ -37,6 +37,17 @@ public sealed record BlogPost : IDatedRoute
     [Process<ThumbnailProcessor>(nameof(Image))]
     public string? Thumbnail { get; init; }
 
+    // Null for a remote image or none.
+    [Process<ImageSizeProcessor>(nameof(Image))]
+    public ImageSize? ImageSize { get; init; }
+
+    // Plain text of the first paragraph, cut to ExcerptMaxLength (see SiteServices).
+    [Process<ExcerptProcessor>(nameof(RawMarkdown))]
+    public string Excerpt { get; init; } = string.Empty;
+
+    // The meta and feed description: the front matter description, else the excerpt.
+    public string Summary => string.IsNullOrWhiteSpace(Description) ? Excerpt : Description;
+
     public bool HasCodeBlocks => RawMarkdown.Contains("```");
 
     [Process<WordCountProcessor>(nameof(RawMarkdown))]

@@ -24,8 +24,11 @@ public abstract class LinkProcessor(IServiceProvider services) : IProcessor<stri
 // Absolute http(s) URLs, including protocol-relative ones ("//example.com").
 public sealed class ExternalLinkProcessor(IServiceProvider services) : LinkProcessor(services)
 {
-    protected override bool Include(string url)
-        => Uri.TryCreate(url.StartsWith("//") ? "https:" + url : url, UriKind.Absolute, out var uri)
+    protected override bool Include(string url) => IsExternal(url);
+
+    public static bool IsExternal(string? url)
+        => url is not null
+           && Uri.TryCreate(url.StartsWith("//") ? "https:" + url : url, UriKind.Absolute, out var uri)
            && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
 }
 
